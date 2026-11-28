@@ -22,7 +22,8 @@ If you are worried about your health, talk to a medical professional.
 | Analysis on training and validation data | Done, in [the notebook](heart_disease_data_exploration.ipynb) |
 | Final test-set evaluation | Done once, following a [plan](FINAL_TEST_PLAN.md) committed beforehand |
 | Automated tests | Done: pytest checks of data, split, leakage safeguards and recorded results ([TESTS.md](TESTS.md)). No CI yet |
-| App and model card | Planned. **There is no app yet** |
+| Model card | [MODEL_CARD.md](MODEL_CARD.md) |
+| App | Planned. **There is no app yet** |
 
 ## Final test result
 
@@ -199,6 +200,7 @@ The tests run the notebook's code offline on a cached copy of the dataset (about
 | [ML Project Checklist](ML%20Project%20Checklist%20learned%20on%20the%20heart%20disease%20project.md) | Reusable checklist with detailed findings |
 | [FEATURES.md](FEATURES.md) | Project steps and their state |
 | [DECISIONS.md](DECISIONS.md) | Why things are the way they are |
+| [MODEL_CARD.md](MODEL_CARD.md) | Intended use, performance and limitations of the model |
 | [TESTS.md](TESTS.md) | Values that must not change silently |
 | [tests/](tests/) | Pytest checks and the cached dataset (CC BY 4.0) |
 
