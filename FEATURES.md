@@ -20,7 +20,7 @@ Status: `done` = code and interpretation written · `code only` = in the noteboo
 | 11 | Explainability (weights, SHAP) | done | Weights, odds ratios and 3 SHAP plots saved; stability checks; "do the top features make medical sense?" answered (no clinician review) | 8 |
 | 12 | Per-sex feature analysis | done | Group averages, per-group AUC with bootstrap, one model per sex, intervals for the differences; interpretation written (hypothesis stays open) | 7 |
 | 13 | Robustness | done | Permutation importance, missing-input test (with recall at 0.30), dropped features, one-hot logreg; interpretation written | 9 |
-| 14 | Final test-set evaluation | planned | Test set scored once, at the very end, with the chosen model and tiers, following `FINAL_TEST_PLAN.md` (plan approved; not scored) | 3 |
+| 14 | Final test-set evaluation | planned | Test set scored once, at the very end, with the chosen model and tiers, following `FINAL_TEST_PLAN.md` (plan approved, amendment 1: train on 243 with a fixed threshold rule; 243-patient cross-validation not yet run; not scored) | 3 |
 | 15 | Notebook version | done | Script restructured into cells, every number identical to the script run | n/a |
 | 16 | Tests | done | `TESTS.md` checks turned into runnable pytest checks (offline; CI not set up) | n/a |
 | 17 | App, model card, README | planned | Streamlit app, model card, README with limitations (first README written, to be updated after step 14; app and model card not started) | 9 |

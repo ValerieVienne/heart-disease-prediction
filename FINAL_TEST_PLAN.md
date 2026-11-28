@@ -2,11 +2,11 @@
 
 The plan for the final test-set evaluation (FEATURES step 14), written **before any model is scored on the test set**.
 
-**Status: approved by the author on 2026-11-28, before any test-set scoring.** The plan is frozen: later departures go in section 10. Its Git commit is the record that it came first.
+**Status: amendment 1 approved by the author on 2026-11-28, before any test-set scoring and before any cross-validation on the 243 patients.** The plan is frozen: later departures go in section 10. The Git history is the record of what came first (original plan: commit `1c6d398`).
 
 ## 1. Question
 
-How well does the chosen model, with the chosen threshold and risk tiers, perform on patients that were not used to fit it or to choose it?
+How well does the chosen model, with the threshold and risk tiers set by the rule in section 3, perform on patients that were not used to fit it or to choose them?
 
 This is an internal test on the same dataset. It is not external or clinical validation.
 
@@ -18,7 +18,12 @@ The test set has not been used to score any model, but **it is not completely un
 - That exploration printed the six patients with a missing `ca` or `thal`, **with their diagnosis**. This includes the test patients among them.
 - The split cells show the test set's size (60), disease share (46.7%) and number of missing values (4), and impute its gaps without scoring a model.
 
-These facts must be reported with the final results.
+Also known when amendment 1 was written:
+
+- Results of the 183-patient model on the 60 validation patients, including ROC-AUC 0.917 and recall 96.3% (26 of 27) at threshold 0.30.
+- Cross-validation results on the 183 training patients, including recall 84.5%, 86.9% and 88.1% at thresholds 0.30, 0.25 and 0.20.
+
+So the rule in section 3 was **not** chosen without any knowledge of the 243 patients. These facts must be reported with the final results.
 
 ## 3. Frozen model and decision rules
 
@@ -26,12 +31,24 @@ These facts must be reported with the final results.
 |---|---|
 | Model | Pipeline: most-frequent imputer, standard scaler, `LogisticRegression(max_iter=1000)` with library defaults otherwise |
 | Features | All 13; `num` and `disease` excluded |
-| Training data | **`X_train`, `y_train` only (183 patients).** Not refitted with the validation patients (D30) |
-| Flag | Probability **0.30 or higher** |
-| Risk tiers | `pd.cut(p, bins=[0, 0.10, 0.30, 1], include_lowest=True)`: low up to 0.10, medium above 0.10 up to 0.30, high above 0.30 |
-| Boundary | A probability of exactly 0.30 counts as flagged and as medium tier, as in the existing code |
+| Final training data | **`X_rest`, `y_rest`: the 183 training and 60 validation patients together (243: 111 sick, 132 healthy)** (D32). Gaps are filled by the pipeline |
+| Threshold | Set by the rule below (D33) |
+| Flag | Probability at or above the chosen threshold `t` |
+| Risk tiers | `pd.cut(p, bins=[0, 0.10, t, 1], include_lowest=True)`: low up to 0.10, medium above 0.10 up to `t`, high above `t` |
+| Boundary | A probability of exactly `t` counts as flagged and as medium tier, as in the existing code |
 
-**Why 183 and not 243:** the threshold, tiers and checks come from models developed on the 183 training patients. Adding the 60 validation patients would give the model more data, but would change it without a separate check of the threshold and tiers.
+**Why 243:** the dataset is small, and refitting on training and validation data together after development is common practice. It gives about 33% more training data. It does not guarantee better performance.
+
+### Threshold rule
+
+1. Get out-of-fold probabilities for the 243 patients with `cross_val_predict`, the pipeline above and `StratifiedKFold(5, shuffle=True, random_state=42)`.
+2. Recall is the number of sick patients flagged divided by all 111, pooled over the folds.
+3. Start at **0.30**. Keep it if recall is **at least 80%**, which means at least **89 of 111**.
+4. Otherwise try **0.25**, then **0.20**, and use the first that reaches 80%.
+5. If neither does, **use 0.20 and report that the minimum was not met.** No other threshold is tried.
+6. The lower tier cut-off stays at 0.10. The upper cut-off equals the chosen threshold.
+
+Only this recall decides the threshold. Other cross-validation results are reported but change nothing in the model, threshold or tiers. The 80% minimum is a project choice and is **not medically validated**. It does not guarantee 80% recall on the test set or in real use.
 
 ## 4. Who is scored (D27)
 
@@ -48,8 +65,8 @@ All of the following, whatever the values are.
 
 | Measure | Uncertainty |
 |---|---|
-| Recall at 0.30, with counts | 95% Wilson interval |
-| Specificity at 0.30, with counts | 95% Wilson interval |
+| Recall at the chosen threshold, with counts | 95% Wilson interval |
+| Specificity at the chosen threshold, with counts | 95% Wilson interval |
 | ROC-AUC | 95% percentile bootstrap interval: 2000 resamples of the scored patients, seed 42; resamples with only one class are redrawn |
 
 **Supporting results**
@@ -64,16 +81,22 @@ All of the following, whatever the values are.
 
 ## 6. Reference values from development
 
-Written here so the comparison is fixed in advance. They come from cross-validation on the 183 training patients. Those models were fitted on parts of the 183, and gaps were filled in, so the comparison is only approximate.
+After this amendment is committed, and **before any test-set scoring**, run cross-validation on the 243 patients, apply the threshold rule and record here: the chosen threshold, recall with counts, specificity, ROC-AUC (mean of folds and pooled) and the share sick in each tier. Commit these before the final test. They are then the reference values.
 
-| Measure | Development value |
+**243-patient values: not yet run.**
+
+The comparison is only approximate: cross-validation models are fitted on parts of the 243, not on all of them. Because the same predictions choose the threshold, their recall at the chosen threshold may be optimistic.
+
+For history, the values from the 183 training patients (not the reference for the final model):
+
+| Measure | 183-patient value |
 |---|---|
 | Recall at 0.30 | 84.5% (71 of 84) |
 | Specificity at 0.30 | 70.7% |
 | ROC-AUC | 0.886 (mean of 5 folds); 0.868 (pooled out-of-fold predictions) |
 | Share sick: low, medium, high tier | 11.9%, 19.5%, 71.0% |
 
-The validation AUC of 0.917 is not used as a reference: it comes from only 60 patients.
+The explanation, subgroup, calibration, error analysis and robustness results elsewhere in the project describe the **183-patient development model**. They are not rerun for the final model, and the final report must say so.
 
 ## 7. How the results will be read
 
@@ -92,17 +115,31 @@ The validation AUC of 0.917 is not used as a reference: it comes from only 60 pa
 - If a **programming error** is found after the results are seen (the code does not do what this plan says), it may be fixed. Report both the old and corrected results and describe the error.
 - Any other departure from this plan is recorded in section 10.
 
-## 9. How it will be run (step 14)
+## 9. How it will be run
 
-1. Branch from `main`, after this plan is committed.
-2. Write the evaluation code as a function in a new notebook section.
-3. **Dry run on the validation set first** to find programming errors. These validation numbers are not new evidence and change nothing in this plan.
+**First, the 243-patient cross-validation** (its own branch, after this amendment is committed): add it to the notebook, apply the threshold rule, fill in section 6, update the tests and docs. The author reviews, then it is committed. The test set is not used.
+
+**Then the final test (step 14):**
+
+1. Branch from `main`, after the section 6 values are committed.
+2. Write the evaluation code as a function in a new notebook section. It takes the fitted model, the data to score and the threshold.
+3. **Dry run first to find programming errors:** fit on the 183 training patients and score the 60 validation patients at 0.30. It should reproduce the known results (ROC-AUC 0.917, recall 26 of 27). The final 243-patient model is not dry-run on validation data, because it is trained on those patients. The dry run changes nothing in this plan.
 4. Run the full automated tests. They must pass.
-5. Point the function at the test set and run it. Save the output with the library versions and the Git commit of this plan.
+5. Fit the final model on the 243 patients, then run the function on the test set. Save the output with the library versions and the Git commits of this plan.
 6. Update the B5 test so that it allows exactly the planned new test-set lines, and add the final values to `TESTS.md` and the tests. Later reruns of the notebook repeat the same fixed calculation; they are checks of reproducibility, not new evaluations.
-7. Write the interpretation following section 7, including the disclosure in section 2. Update the README, checklist, FEATURES and DECISIONS.
+7. Write the interpretation following section 7, including the disclosures in section 2. Update the README, checklist, FEATURES and DECISIONS.
 8. The author reviews before commit, merge and push.
 
-## 10. Deviations
+## 10. Deviations and amendments
 
-None so far.
+**Amendment 1 (2026-11-28), approved by the author.** Made before any test-set scoring and before any cross-validation on the 243 patients.
+
+| | Original plan (`1c6d398`) | Amended plan |
+|---|---|---|
+| Final training data | 183 training patients | 243 training and validation patients |
+| Threshold | Fixed at 0.30 | Starts at 0.30; may move to 0.25 or 0.20 by the rule in section 3 |
+| Tiers | Cut-offs 0.10 and 0.30 | Cut-offs 0.10 and the chosen threshold |
+| Reference values | 183-patient cross-validation | 243-patient cross-validation, recorded before scoring |
+| Dry run | On validation | Reproduce the known 183-patient validation results |
+
+**Reason:** the author asked how validation data is usually used. Refitting on training and validation data together is a common alternative that had not been explained clearly when the original plan was approved. Knowledge at the time is listed in section 2.
