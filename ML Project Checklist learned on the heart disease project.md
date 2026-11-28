@@ -557,6 +557,18 @@ README wording: the model depends strongly on `ca` and `thal`. When both were mi
 
 **Heart project:** rule fixed first (keep 0.30 if cross-validated recall is at least 80%, else 0.25, then 0.20). On 243 patients, recall at 0.30 was 86.5% (96 of 111) and specificity 72.0% (95 of 132), so 0.30 was kept. ROC-AUC 0.876 (mean of folds), 0.885 (pooled). Tiers: 6 of 61, 9 of 49 and 96 of 133 sick. These may be optimistic and are not test results. The 80% minimum is a project choice.
 
+## The final test: running and reading it
+
+- [ ] **Dry run the evaluation code** on data with known results before touching the test set.
+- [ ] **Run the committed plan,** save the first output, and record any deviation.
+- [ ] **Compare with the reference values fixed beforehand,** in both directions. A better-than-expected result is also a difference.
+- [ ] **Do not headline a perfect score.** Give the counts and the interval.
+- [ ] **Change nothing because of the result.** The test set is now used.
+
+**Heart project result** (56 of 60 test patients scored; 4 without `ca` or `thal`; threshold 0.30): recall 28 of 28 (95% 87.9% to 100%), specificity 17 of 28 = 60.7% (42.4% to 76.4%), ROC-AUC 0.944 (0.871 to 0.994). Tiers: 0 of 9 (low), 0 of 8 (medium), 28 of 39 (high) sick.
+
+**Interpretation.** Recall was higher than in development: 86.5% lies below the test interval. The test cannot say why. Specificity (72.0% in development), AUC and tier shares are compatible, which does not show they are equal. No sick patient was missed here, but this does not mean the model misses nobody. 11 of 28 healthy patients were flagged. The test set was not completely unseen, the groups are small, and this is not external or clinical validation.
+
 ## 10. Still to write
 
 Each item gets its questions, answers and interpretations from the heart project once we have done it.

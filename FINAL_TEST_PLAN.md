@@ -153,4 +153,6 @@ The explanation, subgroup, calibration, error analysis and robustness results el
 | Reference values | 183-patient cross-validation | 243-patient cross-validation, recorded before scoring |
 | Dry run | On validation | Reproduce the known 183-patient validation results |
 
-**Reason:** the author asked how validation data is usually used. Refitting on training and validation data together is a common alternative that had not been explained clearly when the original plan was approved. Knowledge at the time is listed in section 2.
+**Execution (2026-11-28, 21:52):** the dry run passed, all 34 tests then present passed, and the final test was run following sections 3 to 5. **No deviations.** The results are in notebook section 14 and `TESTS.md` D21.
+
+**Reason for amendment 1:** the author asked how validation data is usually used. Refitting on training and validation data together is a common alternative that had not been explained clearly when the original plan was approved. Knowledge at the time is listed in section 2.

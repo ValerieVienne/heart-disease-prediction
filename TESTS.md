@@ -29,7 +29,7 @@ Tolerance: with the same seed and library versions the numbers should match exac
 | B2 | Share sick train / validation / test | 45.9% / 45.0% / 46.7% | D7 |
 | B3 | Train: sick and healthy | 84 and 99 | D7 |
 | B4 | Validation: sick and healthy | 27 and 33 | D7 |
-| B5 | The test set is not scored | No `.score`, `.predict`, `cross_val_*` or metric call uses `X_test` or `y_test`. The test allows only the known lines that split, summarise and impute them, and rejects models or metrics on the unsplit `X`, `y`, `df` | D8 |
+| B5 | The test set is used only as planned | Only the known lines mention `X_test` or `y_test`: split, summaries, imputer check and the single final evaluation of `FINAL_TEST_PLAN.md`. Models and metrics on the unsplit `X`, `y`, `df` are rejected | D8, D31 |
 | B6 | Seed | `random_state=42` in both splits and in `StratifiedKFold` | D9 |
 
 ## C. Pipeline and leakage
@@ -63,6 +63,8 @@ Tolerance: with the same seed and library versions the numbers should match exac
 | D17 | Validation AUC change with one input missing, 95% bootstrap interval (2000 resamples, seed 42) | `cp` -0.064 to -0.001 · `thal` -0.062 to +0.001 · `ca` -0.074 to +0.043 · `chol` -0.006 to +0.038 |
 | D18 | By age, out-of-fold, threshold 0.30 (recall, specificity, AUC) | under 50: 12/15, 28/36, 0.861 · 50 to 59: 30/36, 27/39, 0.863 · 60 and over: 29/33, 15/24, 0.859 · all pairwise Fisher p ≥ 0.248 |
 | D19 | Final-model cross-validation, 243 patients (111 sick, 132 healthy), threshold rule D33 | only 0.30 tried and kept · recall 96/111 · specificity 95/132 · ROC-AUC 0.876 ± 0.039 (mean of folds), 0.885 (pooled) · tiers (patients / sick) low 61 / 6, medium 49 / 9, high 133 / 96 |
+| D20 | Dry run of the evaluation code (183-patient model, validation) | reproduces recall 26 of 27 and ROC-AUC 0.917; the D27 filter scores 59 of 60 |
+| D21 | **Final test** (243-patient model, threshold 0.30). Reruns check reproducibility only | scored 56 of 60, no score 4 · recall 28/28 (95% 87.9% to 100%) · specificity 17/28 (42.4% to 76.4%) · ROC-AUC 0.944 (0.871 to 0.994) · tiers (patients / sick) low 9 / 0, medium 8 / 0, high 39 / 28 |
 
 ## E. Robustness and per-sex results (add to section D after review; E1 to E4 interpreted in checklist section 9, E5 and E6 in section 7)
 

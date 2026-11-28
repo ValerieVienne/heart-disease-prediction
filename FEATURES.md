@@ -20,16 +20,16 @@ Status: `done` = code and interpretation written · `code only` = in the noteboo
 | 11 | Explainability (weights, SHAP) | done | Weights, odds ratios and 3 SHAP plots saved; stability checks; "do the top features make medical sense?" answered (no clinician review) | 8 |
 | 12 | Per-sex feature analysis | done | Group averages, per-group AUC with bootstrap, one model per sex, intervals for the differences; interpretation written (hypothesis stays open) | 7 |
 | 13 | Robustness | done | Permutation importance, missing-input test (with recall at 0.30), dropped features, one-hot logreg; interpretation written | 9 |
-| 14 | Final test-set evaluation | planned | Test set scored once, at the very end, with the chosen model and tiers, following `FINAL_TEST_PLAN.md` (plan approved, amendment 1: train on 243 with a fixed threshold rule; 243-patient cross-validation done, step 19; not scored) | 3 |
+| 14 | Final test-set evaluation | done | Test set scored once, at the very end, with the chosen model and tiers, following `FINAL_TEST_PLAN.md`; interpretation written; no deviations | 3 |
 | 15 | Notebook version | done | Script restructured into cells, every number identical to the script run | n/a |
 | 16 | Tests | done | `TESTS.md` checks turned into runnable pytest checks (offline; CI not set up) | n/a |
-| 17 | App, model card, README | planned | Streamlit app, model card, README with limitations (first README written, to be updated after step 14; app and model card not started) | 9 |
+| 17 | App, model card, README | planned | Streamlit app, model card, README with limitations (README updated with the final test result; app and model card not started) | 9 |
 | 18 | Performance by age group | done | Recall, specificity and AUC with intervals for 3 age groups at threshold 0.30; interpretation written | 7 |
 | 19 | Final-model cross-validation and threshold rule | done | Cross-validation on 243 patients, rule D33 applied (0.30 kept), reference values recorded before test scoring | 6, 7 |
 
 ## Ideas not yet decided
 - Compare recall by sex again with more data or a sex-aware model.
-- One-hot encoding of `cp`, `restecg`, `slope`, `thal`: small gain, plain model kept for now (D24); may be revisited before the final test.
+- One-hot encoding of `cp`, `restecg`, `slope`, `thal`: small gain, plain model kept (D24); not revisited before the final test. A later change would need new data for an independent test.
 - Missing `ca` or `thal` in the app: no score, decided for now (D26). A reduced model could be revisited later.
 - Age-band fairness check: done as step 18.
 

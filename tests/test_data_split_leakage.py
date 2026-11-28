@@ -56,20 +56,26 @@ def test_b1_b4_split_sizes_and_shares(notebook):
     assert len(set.union(*indexes)) == 303, "the three parts must not overlap"
 
 
-def test_b5_test_set_only_split_summarised_and_imputed(sources):
+def test_b5_test_set_used_only_in_known_lines(sources):
     """Any new line that mentions the test set fails here, so it gets a deliberate review.
 
-    The final evaluation (FEATURES step 14) will have to change this test on purpose.
+    The test set is split off, summarised and imputed, and scored only by the final evaluation
+    defined in FINAL_TEST_PLAN.md.
     """
     allowed = {
         "X_rest, X_test, y_rest, y_test = train_test_split(",
         'for name, part in [("train", y_train), ("val", y_val), ("test", y_test)]:',
         "X_test_filled = imputer.transform(X_test)",
         "print(X_train.isna().sum().sum(), X_val.isna().sum().sum(), X_test.isna().sum().sum())",
+        # final evaluation (FEATURES step 14)
+        "final_keep = scorable(X_test) # D27: both ca and thal needed",
+        'print(f"test patients: {len(X_test)} scored: {int(final_keep.sum())} no score (missing ca or thal): {int((~final_keep).sum())}")',
+        "final_results = evaluate(final_model, X_test[final_keep], y_test[final_keep], final_threshold)",
     }
     found = {" ".join(line.split()) for source in sources for line in source.splitlines()
              if re.search(r"\b[Xy]_test", line)}
     assert found == allowed
+    assert sum(source.count("evaluate(final_model") for source in sources) == 1, "one final evaluation only"
 
 
 def test_b5_no_model_uses_the_unsplit_data(sources):

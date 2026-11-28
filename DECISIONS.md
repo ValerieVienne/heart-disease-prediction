@@ -98,7 +98,7 @@ If a weight's 95% bootstrap interval includes zero, its sign is not given a medi
 Filling both gaps lowers out-of-fold recall at 0.30 from 84.5% to 58.3% (35 of 84 sick missed). The tool should warn and either show no score or use a separately trained reduced model, which first needs its own threshold and tier checks. D5 still describes the few gaps in the training data. (Checklist 9, TESTS D14)
 
 **D24 · Keep the plain encoding; no one-hot encoding (for now)** · active
-Over 100 repeated folds, one-hot changes AUC by +0.009 (standard deviation 0.017; better in 73, worse in 24). The gain is small, so the existing simple model stays. It may be revisited before the test set is used. (Checklist 9, TESTS D16)
+Over 100 repeated folds, one-hot changes AUC by +0.009 (standard deviation 0.017; better in 73, worse in 24). The gain is small, so the existing simple model stays. It may be revisited before the test set is used. It was not revisited: the final test has been run, so this test set cannot give an independent estimate for a changed encoding. (Checklist 9, TESTS D16)
 
 ## Missing inputs and project framing
 
@@ -131,6 +131,8 @@ Common practice after development, and about 33% more training data on a small d
 **D33 · Threshold rule for the final model: minimum cross-validated recall 80%** · active (approved by the author 2026-11-28)
 On 243-patient out-of-fold predictions, keep 0.30 if at least 89 of 111 sick patients are flagged; otherwise use the first of 0.25 and 0.20 that reaches this; if neither does, use 0.20 and report that the minimum was not met. Tier cut-offs are 0.10 and the chosen threshold. 80% is a project choice, not medically validated. It was set knowing the validation and 183-patient results, but before any 243-patient cross-validation. D13 still describes how the development threshold was examined. **Result:** recall 96 of 111 (86.5%) at 0.30, so 0.30 is kept. (`FINAL_TEST_PLAN.md` sections 3 and 6, TESTS D19)
 
+**D34 · The final test result is reported as it is; no change follows from it** · active
+Run once on 2026-11-28 following the plan, without deviations: 56 of 60 scored; recall 28 of 28 (95% 87.9% to 100%), specificity 17 of 28 (42.4% to 76.4%), ROC-AUC 0.944 (0.871 to 0.994). Development recall (86.5%) is below the test interval; the other development values are inside their intervals. D8 is fulfilled: the test set has now been used, and later changes need new data for an independent estimate. (`FINAL_TEST_PLAN.md`, notebook section 14, TESTS D21)
+
 ## Open questions
 - What the app does when other inputs are missing.
-- Final test-set number and chosen model/tier definition: pending.
