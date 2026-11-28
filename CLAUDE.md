@@ -9,20 +9,21 @@ Python 3.12, with the virtual environment in `.venv/`. Commands are for PowerShe
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# Run the whole analysis; each plt.show() blocks until its window is closed
-.\.venv\Scripts\python.exe heart_disease_data_exploration.py
+# Work on the notebook interactively (or open it in VS Code with the .venv kernel)
+.\.venv\Scripts\python.exe -m jupyter lab heart_disease_data_exploration.ipynb
 
-# Run without plot windows
-$env:MPLBACKEND = "Agg"; .\.venv\Scripts\python.exe heart_disease_data_exploration.py
+# Run the whole notebook from top to bottom and save its outputs
+.\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace heart_disease_data_exploration.ipynb
 ```
 
-- The script downloads the UCI Heart Disease dataset (`fetch_ucirepo(id=45)`) on each run, so it needs network access.
-- Each run overwrites the tracked files `shap_bar.png`, `shap_beeswarm.png` and `shap_missed_patient.png`.
+- The notebook downloads the UCI Heart Disease dataset (`fetch_ucirepo(id=45)`) on each run, so it needs network access.
+- When run from the project root, the notebook overwrites the tracked files `shap_bar.png`, `shap_beeswarm.png` and `shap_missed_patient.png`.
+- Outputs are saved in the notebook. After changing code, rerun it from top to bottom so the saved outputs match the code.
 - There are no tests or lint configuration yet. `requirements.txt` also lists packages that no code uses yet (Streamlit, pytest, joblib, python-dotenv, Jupyter, seaborn).
 
 ## Architecture
 
-All the code is in `heart_disease_data_exploration.py`, a top-to-bottom script with no functions or CLI. Results are printed to stdout. Later sections depend on variables from earlier ones, and names such as `logreg`, `model`, `m`, `pred` and `summary` are reassigned along the way, so check which definition is live before moving or editing a block.
+The analysis is in `heart_disease_data_exploration.ipynb`: code, outputs, graphs and interpretations, with no functions. `heart_disease_data_exploration.py` is the original script, kept as a reference; make changes in the notebook only (`DECISIONS.md` D20). Interpretation cells are based on the checklist Markdown file, and some say "not yet written". Later sections depend on variables from earlier ones, and names such as `logreg`, `model`, `m`, `pred` and `summary` are reassigned along the way, so check which definition is live before moving or editing a block.
 
 The sections run in this order:
 

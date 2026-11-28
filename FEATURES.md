@@ -3,7 +3,7 @@
 Living list of what the project contains and what state each part is in.
 Update the status whenever a step changes. Details and reasoning: `ML Project Checklist learned on the heart disease project.md`. Choices: `DECISIONS.md`. Checks: `TESTS.md`.
 
-Status: `done` = code and interpretation written · `code only` = in the script, interpretation not yet written · `planned` = not started
+Status: `done` = code and interpretation written · `code only` = in the notebook, interpretation not yet written · `planned` = not started
 
 | # | Step | Status | Done when… | Checklist section |
 |---|------|--------|-----------|-------------------|
@@ -21,7 +21,7 @@ Status: `done` = code and interpretation written · `code only` = in the script,
 | 12 | Per-sex feature analysis | code only | Group averages, per-group AUC with bootstrap, one model per sex; results not yet written | 7 (next hypothesis) |
 | 13 | Robustness | code only | Permutation importance, missing-input test, dropped features, one-hot logreg; results not yet written | 9 |
 | 14 | Final test-set evaluation | planned | Test set scored once, at the very end, with the chosen model and tiers | 3 |
-| 15 | Notebook version | planned | Script restructured into cells, every number identical to the script run | n/a |
+| 15 | Notebook version | done | Script restructured into cells, every number identical to the script run | n/a |
 | 16 | Tests | planned | `TESTS.md` checks turned into runnable pytest checks | n/a |
 | 17 | App, model card, README | planned | Streamlit app, model card, README with limitations | 9 |
 

@@ -1,6 +1,6 @@
 # TESTS.md: heart disease project
 
-What must stay true after any change. Right now these are **manual checks**: run the script and compare printed numbers with the "Expected" column. Later they become pytest tests (see the end).
+What must stay true after any change. Right now these are **manual checks**: run the notebook and compare printed numbers with the "Expected" column. Later they become pytest tests (see the end).
 
 Source of the expected values: `ML Project Checklist learned on the heart disease project.md`.
 Tolerance: with the same seed and library versions the numbers should match exactly. After a library upgrade, allow ±0.005 on AUC and ±0.01 on recall or specificity, and note the new baseline in `DECISIONS.md`.
@@ -23,7 +23,7 @@ Tolerance: with the same seed and library versions the numbers should match exac
 | B2 | Share sick train / validation / test | 45.9% / 45.0% / 46.7% | D7 |
 | B3 | Train: sick and healthy | 84 and 99 | D7 |
 | B4 | Validation: sick and healthy | 27 and 33 | D7 |
-| B5 | The test set is not scored | No `.score`, `.predict`, `cross_val_*` or metric call uses `X_test` or `y_test` (search the script) | D8 |
+| B5 | The test set is not scored | No `.score`, `.predict`, `cross_val_*` or metric call uses `X_test` or `y_test` (search the notebook) | D8 |
 | B6 | Seed | `random_state=42` in both splits and in `StratifiedKFold` | D9 |
 
 ## C. Pipeline and leakage
@@ -53,11 +53,13 @@ Tolerance: with the same seed and library versions the numbers should match exac
 - Plain versus one-hot logistic regression (CV AUC).
 - Own-model AUC per sex.
 
-## F. Hardcoded numbers in the script
-The script contains counts such as `/84`, `/99`, "183 training patients" and "5 sick patients in the low tier". If the split, model or tier cutoffs change, update these and the expected values above in the same commit.
+## F. Hardcoded numbers in the notebook
+The notebook code and interpretation cells contain counts such as `/84`, `/99`, "183 training patients" and "5 sick patients in the low tier". If the split, model or tier cutoffs change, update these and the expected values above in the same commit.
 
 ## G. Notebook conversion check
 After converting the script to a notebook, run it top to bottom and confirm sections B and D match this file exactly. Only the structure may change, not a number.
+
+Result (2026-11-28): passed. The code lines are identical to the script (blank lines aside). The printed output matches the script run, except that two wide tables wrap differently.
 
 ## H. Order of work
 1. Run the script, compare with A to D by hand, tick or fix.

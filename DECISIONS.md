@@ -75,6 +75,12 @@ Women: recall 68.8% (11 of 16 sick), men: 88.2% (60 of 68), at threshold 0.30. G
 **D19 · "Low risk" never means "healthy"** · active
 Even in the lowest tier about 1 patient in 8 was sick.
 
+## Project structure
+
+**D20 · The notebook is the main version of the analysis** · active
+`heart_disease_data_exploration.ipynb` holds code, outputs, graphs and interpretations. Code was copied unchanged from the script, which stays as an untouched reference.
+Reason: notebooks are common in data science and keep results next to their interpretation. (FEATURES step 15, TESTS G)
+
 ## Open questions
 - One-hot encoding of code columns: code exists, result not yet written down.
 - Final test-set number and chosen model/tier definition: pending.
