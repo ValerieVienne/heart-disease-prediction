@@ -15,6 +15,10 @@ A data science study that predicts coronary artery disease from 13 patient measu
 
 If you are worried about your health, talk to a medical professional.
 
+## 🔗 Live demo
+
+**[Open the public demo](https://heart-disease-prediction-7bwrv8zrvh3fwggqsqekfp.streamlit.app/)**: made-up examples only, **not for medical use**. You cannot enter your own values there ([why](#run-the-app)). If the app has gone to sleep on the free hosting, wake it with the button on the page and wait for it to start.
+
 ## Status
 
 | Part | State |
@@ -23,7 +27,7 @@ If you are worried about your health, talk to a medical professional.
 | Final test-set evaluation | Done once, following a [plan](FINAL_TEST_PLAN.md) committed beforehand |
 | Automated tests | Done: pytest checks of data, split, leakage safeguards and recorded results ([TESTS.md](TESTS.md)). No CI yet |
 | Model card | [MODEL_CARD.md](MODEL_CARD.md) |
-| App | Full app for your own computer, and an examples-only public demo that is **not published yet** (see below) |
+| App | [Examples-only public demo](https://heart-disease-prediction-7bwrv8zrvh3fwggqsqekfp.streamlit.app/), and a full app for your own computer (see below) |
 
 ## App preview
 
@@ -220,13 +224,13 @@ Run the cells from top to bottom. Running from the project folder overwrites the
 
 There are two versions. Both are **portfolio demonstrations, not for medical use**.
 
-| | Full app (your computer) | Public demo (not published yet) |
+| | Full app (your computer) | [Public demo](https://heart-disease-prediction-7bwrv8zrvh3fwggqsqekfp.streamlit.app/) |
 |---|---|---|
 | Entry file | `app.py` | `demo/streamlit_app.py` |
 | Inputs | Type your own made-up values, or load an example | **Made-up examples only.** Inputs can be switched off to see the no-score rule |
 | Model | Fitted when the app starts, on the 243 training and validation patients | Saved averages and weights; **loads no patient records** |
 
-**Why can't visitors of the public demo enter their own values?** It is meant for Streamlit Community Cloud, whose [terms of use](https://streamlit.io/terms-of-use) do not allow shared apps to process health information. So the demo has no fields for health data. This is a precaution, not a legal assessment.
+**Why can't visitors of the public demo enter their own values?** It is hosted on Streamlit Community Cloud, whose [terms of use](https://streamlit.io/terms-of-use) do not allow shared apps to process health information. So the demo has no fields for health data. This is a precaution, not a legal assessment.
 
 **To try other combinations, run the full app on your own computer** (after the setup in [Run it locally](#run-it-locally)):
 
@@ -238,7 +242,7 @@ The `--server.address localhost` part matters: it makes the app reachable only f
 
 Both versions have four parts: try the model or an example (with a chart of what moved each estimate), how it works, how good it is, and limits and fairness. No score is shown unless all 13 inputs are valid. Neither version scores the test patients.
 
-To preview the public demo:
+To run the demo version on your computer:
 
 ```powershell
 streamlit run demo/streamlit_app.py

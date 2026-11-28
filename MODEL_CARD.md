@@ -15,7 +15,7 @@
 | Preprocessing | Missing values filled with the most frequent training value, then standard scaling, in one scikit-learn pipeline |
 | Output | A score between 0 and 1, treated as the predicted probability of disease, plus a flag and a risk tier |
 | Software | Python 3.12, scikit-learn 1.9.1, NumPy 2.5.4, pandas 3.1.0 (final test run) |
-| Where it is | Defined and fitted in [the notebook](heart_disease_data_exploration.ipynb), sections 13 and 14. A [full app](app.py) for your own computer refits the same model. An examples-only [public demo](demo/streamlit_app.py) (not published yet) uses [saved averages and weights](demo/model_parameters.json), with no patient records. Tests check that both match |
+| Where it is | Defined and fitted in [the notebook](heart_disease_data_exploration.ipynb), sections 13 and 14. A [full app](app.py) for your own computer refits the same model. An examples-only [public demo](https://heart-disease-prediction-7bwrv8zrvh3fwggqsqekfp.streamlit.app/) uses [saved averages and weights](demo/model_parameters.json), with no patient records. Tests check that both match |
 
 ### Decision rules
 
