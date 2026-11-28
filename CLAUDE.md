@@ -30,7 +30,7 @@ Python 3.12, with the virtual environment in `.venv/`. Commands are for PowerShe
 
 ## Architecture
 
-The analysis is in `heart_disease_data_exploration.ipynb`: code, outputs, graphs and interpretations, with no functions. `heart_disease_data_exploration.py` is the original script, kept as a reference; make changes in the notebook only (`DECISIONS.md` D20). Interpretation cells are based on the checklist Markdown file, and some say "not yet written". Later sections depend on variables from earlier ones, and names such as `logreg`, `model`, `m`, `pred` and `summary` are reassigned along the way, so check which definition is live before moving or editing a block.
+The analysis is in `heart_disease_data_exploration.ipynb`: code, outputs, graphs and interpretations, with no functions. `heart_disease_data_exploration.py` is the original script, kept as a reference; make changes in the notebook only (`DECISIONS.md` D20). Interpretation cells go with the checklist Markdown file, so update both together. Later sections depend on variables from earlier ones, and names such as `logreg`, `model`, `m`, `pred` and `summary` are reassigned along the way, so check which definition is live before moving or editing a block.
 
 The sections run in this order:
 

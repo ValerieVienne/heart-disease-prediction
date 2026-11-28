@@ -4,7 +4,7 @@ Oct 25, 2026 · @Valerie
 
 A reusable checklist for any supervised ML project, built step by step on the heart disease risk model. Each step has the question to ask, why it matters, how to do it, and what we found in this project. Copy the checklist for a new project and fill in your own answers.
 
-- Status: steps 1 to 8 are written; step 9 is filled in as we reach it.
+- Status: steps 1 to 9 are written; step 10 is filled in as we reach it.
 
 ## 1. Frame the problem
 
@@ -493,7 +493,45 @@ The intervals for `thalach` (-0.26), `trestbps` (0.31), `exang` (0.19), `restecg
 
 README wording: the model relied mostly on the number of vessels coloured, sex, two stress-test results and chest pain type. Most directions were plausible, but chest pain type probably reflects referral selection. Small weights, including unexpected negative ones for age and fasting blood sugar, were too uncertain to interpret. These explanations describe the model, not the causes of disease.
 
-## 9. Still to write
+## 9. Robustness
+
+A good score assumes that every input arrives as it did in training. Ask what happens when it does not.
+
+- [ ] **Find what the model depends on:** shuffle one input at a time (permutation importance).
+- [ ] **Remove inputs at prediction time,** one at a time and in realistic groups. Check what value fills the gap.
+- [ ] **Report recall and specificity at your threshold,** not only AUC. AUC measures ranking and can barely move while scores shift across the threshold.
+- [ ] **Compare filling the gap with retraining** without the input.
+- [ ] **Check small gains over repeated splits** before changing the model.
+- [ ] **Put an interval on results from small sets,** and do not remove a feature because a score rose slightly.
+- [ ] **Decide what the tool does with a missing input:** fill it, use another model, or show no score.
+
+### Heart project results
+
+**Permutation importance** (validation, 60 patients, AUC drop): `ca` 0.097, `cp` 0.035, `thal` 0.034, `sex` 0.031, all others 0.011 or less. Validation intervals for blanking one input are wide (`ca` -0.074 to +0.043).
+
+**Input missing at prediction time** (all 183 training patients, out-of-fold, threshold 0.30, model not retrained):
+
+| Inputs | AUC | Recall | Specificity | Sick missed (of 84) |
+| --- | --- | --- | --- | --- |
+| All | 0.868 | 84.5% | 70.7% | 13 |
+| `ca` missing | 0.825 | 73.8% | 79.8% | 22 |
+| `thal` missing | 0.853 | 78.6% | 75.8% | 18 |
+| Both missing | 0.801 | 58.3% | 84.8% | 35 |
+| Retrained without both | 0.819 | 79.8% | 61.6% | 17 |
+
+**One-hot encoding:** over 100 repeated folds the AUC changed by +0.009 on average (standard deviation 0.017; better in 73, worse in 24). The folds reuse the same patients, so this is not independent evidence.
+
+**Interpretation.**
+
+- The gap filler uses the most common training value: `ca` = 0 and `thal` = 3. Both look reassuring, so a patient without these tests gets a lower score. With both missing, 35 sick patients are missed instead of 13. This is the dangerous direction, and the pipeline gives no warning.
+- A model trained without the two tests does much better than filling both gaps (17 missed), but it flags more healthy patients and ranks worse than the full model with all inputs. It would need its own threshold and tier checks.
+- Without the stress test as well, AUC is 0.797. Recall at 0.30 is 89.3% only because specificity falls to 47.5%.
+- One-hot encoding gives a small gain compared with the variation between folds. The plain model is kept for now.
+- The test removes an input for every patient. It says little about occasional gaps like the 6 in the original data.
+
+README wording: the model depends strongly on `ca` and `thal`. When both were missing and filled automatically, cross-validated recall at 0.30 fell from 85% to 58%. The full model should not be used without these results. A model trained without them reached 80% recall at 62% specificity.
+
+## 10. Still to write
 
 Each item gets its questions, answers and interpretations from the heart project once we have done it.
 
@@ -501,4 +539,5 @@ Each item gets its questions, answers and interpretations from the heart project
 - [ ] **6. Stronger models:** done, see section 6 above.
 - [ ] **7. Calibration:** done, see section 7 above.
 - [ ] **8. Explainability:** done, see section 8 above.
-- [ ] **9. Fairness, robustness and delivery:** performance by sex and age group, sensitivity to missing inputs, then the app, the model card and the README.
+- [ ] **9. Robustness:** done, see section 9 above.
+- [ ] **10. Fairness and delivery:** performance by age group (performance by sex is in section 7), then the app, the model card and the README.
