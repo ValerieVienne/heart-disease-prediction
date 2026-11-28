@@ -549,6 +549,14 @@ A good score assumes that every input arrives as it did in training. Ask what ha
 
 README wording: the model depends strongly on `ca` and `thal`. When both were missing and filled automatically, cross-validated recall at 0.30 fell from 85% to 58%. The full model should not be used without these results. A model trained without them reached 80% recall at 62% specificity.
 
+## Before the final test: refit on training and validation data
+
+- [ ] **Decide whether to refit** the final model on training and validation data together. It is common, especially with small data.
+- [ ] **Write down the threshold rule before running anything** on the combined data, including what happens if no allowed threshold meets it, and what you already know.
+- [ ] **Record the reference values before scoring the test set.**
+
+**Heart project:** rule fixed first (keep 0.30 if cross-validated recall is at least 80%, else 0.25, then 0.20). On 243 patients, recall at 0.30 was 86.5% (96 of 111) and specificity 72.0% (95 of 132), so 0.30 was kept. ROC-AUC 0.876 (mean of folds), 0.885 (pooled). Tiers: 6 of 61, 9 of 49 and 96 of 133 sick. These may be optimistic and are not test results. The 80% minimum is a project choice.
+
 ## 10. Still to write
 
 Each item gets its questions, answers and interpretations from the heart project once we have done it.

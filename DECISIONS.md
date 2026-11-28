@@ -129,7 +129,7 @@ Not refitted with the 60 validation patients. The threshold, tiers and checks we
 Common practice after development, and about 33% more training data on a small dataset; better performance is not guaranteed. The test set is not included. Earlier explanation, subgroup and robustness results describe the 183-patient model. (`FINAL_TEST_PLAN.md` sections 3 and 10)
 
 **D33 · Threshold rule for the final model: minimum cross-validated recall 80%** · active (approved by the author 2026-11-28)
-On 243-patient out-of-fold predictions, keep 0.30 if at least 89 of 111 sick patients are flagged; otherwise use the first of 0.25 and 0.20 that reaches this; if neither does, use 0.20 and report that the minimum was not met. Tier cut-offs are 0.10 and the chosen threshold. 80% is a project choice, not medically validated. It was set knowing the validation and 183-patient results, but before any 243-patient cross-validation. D13 still describes how the development threshold was examined. (`FINAL_TEST_PLAN.md` section 3)
+On 243-patient out-of-fold predictions, keep 0.30 if at least 89 of 111 sick patients are flagged; otherwise use the first of 0.25 and 0.20 that reaches this; if neither does, use 0.20 and report that the minimum was not met. Tier cut-offs are 0.10 and the chosen threshold. 80% is a project choice, not medically validated. It was set knowing the validation and 183-patient results, but before any 243-patient cross-validation. D13 still describes how the development threshold was examined. **Result:** recall 96 of 111 (86.5%) at 0.30, so 0.30 is kept. (`FINAL_TEST_PLAN.md` sections 3 and 6, TESTS D19)
 
 ## Open questions
 - What the app does when other inputs are missing.

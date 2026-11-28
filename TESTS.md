@@ -62,6 +62,7 @@ Tolerance: with the same seed and library versions the numbers should match exac
 | D16 | AUC difference to the plain model, 5 folds repeated 20 times (seed 42) | one-hot +0.009 (std 0.017; 73 better, 3 equal, 24 worse) · without `ca`, `thal` -0.048 (std 0.039; 12, 1, 87) |
 | D17 | Validation AUC change with one input missing, 95% bootstrap interval (2000 resamples, seed 42) | `cp` -0.064 to -0.001 · `thal` -0.062 to +0.001 · `ca` -0.074 to +0.043 · `chol` -0.006 to +0.038 |
 | D18 | By age, out-of-fold, threshold 0.30 (recall, specificity, AUC) | under 50: 12/15, 28/36, 0.861 · 50 to 59: 30/36, 27/39, 0.863 · 60 and over: 29/33, 15/24, 0.859 · all pairwise Fisher p ≥ 0.248 |
+| D19 | Final-model cross-validation, 243 patients (111 sick, 132 healthy), threshold rule D33 | only 0.30 tried and kept · recall 96/111 · specificity 95/132 · ROC-AUC 0.876 ± 0.039 (mean of folds), 0.885 (pooled) · tiers (patients / sick) low 61 / 6, medium 49 / 9, high 133 / 96 |
 
 ## E. Robustness and per-sex results (add to section D after review; E1 to E4 interpreted in checklist section 9, E5 and E6 in section 7)
 

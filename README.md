@@ -128,7 +128,7 @@ This rule is a design decision. It is **not implemented in code yet**: the noteb
 
 **Rule for the final test (fixed before any test-set scoring):** only test patients with both `ca` and `thal` are scored, and the number who get no score is reported. The final results will therefore describe only patients with both values. Training and cross-validation results include filled-in gaps.
 
-The model, measures and rules for reading the result are set out in [FINAL_TEST_PLAN.md](FINAL_TEST_PLAN.md). In short, the final model will be fitted on the 243 training and validation patients. The threshold stays at 0.30 if cross-validated recall on those patients is at least 80% (a project choice, not a medical target); otherwise a fixed rule may lower it to 0.25 or 0.20. That cross-validation has not been run yet. The results below describe the 183-patient development model.
+The model, measures and rules for reading the result are set out in [FINAL_TEST_PLAN.md](FINAL_TEST_PLAN.md). In short, the final model will be fitted on the 243 training and validation patients. The threshold stays at 0.30 if cross-validated recall on those patients is at least 80% (a project choice, not a medical target); otherwise a fixed rule may lower it to 0.25 or 0.20. That cross-validation gave a recall of 86.5% (96 of 111) and a specificity of 72.0% (95 of 132) at 0.30, so **the threshold stays at 0.30**. These are cross-validation results, not test results, and may be optimistic. The other results in this README describe the 183-patient development model.
 
 ## Limitations
 
