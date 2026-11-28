@@ -67,7 +67,7 @@ Reason: with 183 patients it adds its own noise. Quote observed frequencies per 
 ## Fairness
 
 **D17 · No separate threshold per sex (for now)** · open
-Women: recall 68.8% (11 of 16 sick), men: 88.2% (60 of 68), at threshold 0.30. Gap not significant (p about 0.12). 16 sick women are too few to set a group threshold reliably. Revisit with more data. (Checklist 7)
+Women: recall 68.8% (11 of 16 sick), men: 88.2% (60 of 68), at threshold 0.30. Gap not significant (p about 0.12). 16 sick women are too few to set a group threshold reliably. Revisit with more data. (Checklist 7; calculated in notebook section 8, TESTS D9)
 
 ## Wording rules
 

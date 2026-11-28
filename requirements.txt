@@ -10,6 +10,7 @@ numpy>=1.26
 scikit-learn>=1.5
 xgboost>=2.0
 shap>=0.46
+scipy>=1.11
 
 # Plots
 matplotlib>=3.8
