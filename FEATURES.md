@@ -19,7 +19,7 @@ Status: `done` = code and interpretation written · `code only` = in the noteboo
 | 10 | Performance by sex | done (first pass) | Recall and specificity per group at threshold 0.30, with intervals | 7 |
 | 11 | Explainability (weights, SHAP) | done | Weights, odds ratios and 3 SHAP plots saved; stability checks; "do the top features make medical sense?" answered (no clinician review) | 8 |
 | 12 | Per-sex feature analysis | done | Group averages, per-group AUC with bootstrap, one model per sex, intervals for the differences; interpretation written (hypothesis stays open) | 7 |
-| 13 | Robustness | code only | Permutation importance, missing-input test, dropped features, one-hot logreg; results not yet written | 9 |
+| 13 | Robustness | done | Permutation importance, missing-input test (with recall at 0.30), dropped features, one-hot logreg; interpretation written | 9 |
 | 14 | Final test-set evaluation | planned | Test set scored once, at the very end, with the chosen model and tiers | 3 |
 | 15 | Notebook version | done | Script restructured into cells, every number identical to the script run | n/a |
 | 16 | Tests | planned | `TESTS.md` checks turned into runnable pytest checks | n/a |
@@ -27,7 +27,8 @@ Status: `done` = code and interpretation written · `code only` = in the noteboo
 
 ## Ideas not yet decided
 - Compare recall by sex again with more data or a sex-aware model.
-- One-hot encoding of `cp`, `restecg`, `slope`, `thal` (code exists, result to be written down).
+- One-hot encoding of `cp`, `restecg`, `slope`, `thal`: small gain, plain model kept for now (D24); may be revisited before the final test.
+- Handling of missing `ca` or `thal` in the app: separate reduced model or no score (D23).
 - Age-band fairness check.
 
 ## Rules for changing this file

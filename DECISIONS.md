@@ -89,6 +89,14 @@ Reason: notebooks are common in data science and keep results next to their inte
 **D21 · Explanations describe the model, not causes; uncertain signs are not interpreted** · active
 If a weight's 95% bootstrap interval includes zero, its sign is not given a medical meaning (this covers the negative weights of `age` and `fbs`). Odds ratios are quoted per real unit or clearly marked as per standard deviation. (Checklist 8)
 
+## Robustness
+
+**D23 · The full model must not silently fill a missing `ca` or `thal` at prediction time** · open (what to do instead)
+Filling both gaps lowers out-of-fold recall at 0.30 from 84.5% to 58.3% (35 of 84 sick missed). The tool should warn and either show no score or use a separately trained reduced model, which first needs its own threshold and tier checks. D5 still describes the few gaps in the training data. (Checklist 9, TESTS D14)
+
+**D24 · Keep the plain encoding; no one-hot encoding (for now)** · active
+Over 100 repeated folds, one-hot changes AUC by +0.009 (standard deviation 0.017; better in 73, worse in 24). The gain is small, so the existing simple model stays. It may be revisited before the test set is used. (Checklist 9, TESTS D16)
+
 ## Open questions
-- One-hot encoding of code columns: code exists, result not yet written down.
+- What the app does when `ca` or `thal` is missing: no score, or a reduced model (D23).
 - Final test-set number and chosen model/tier definition: pending.
