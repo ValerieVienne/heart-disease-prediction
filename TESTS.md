@@ -46,6 +46,7 @@ Tolerance: with the same seed and library versions the numbers should match exac
 | D6 | Risk tiers (patients / sick) | low 42 / 5 · medium 41 / 8 · high 100 / 71; totals 183 and 84 |
 | D7 | Tier calibration (mean predicted vs share sick) | low 4.3% vs 11.9% · medium 17.5% vs 19.5% · high 74.1% vs 71.0% |
 | D8 | By sex, threshold 0.30 | women 63 patients, 16 sick, recall 68.8%, specificity 80.9% · men 120 patients, 68 sick, recall 88.2%, specificity 61.5% |
+| D9 | Sex gap uncertainty, threshold 0.30 | 95% recall interval (Wilson): women 44.4% to 85.8%, men 78.5% to 93.9% · Fisher's exact test, two-sided: recall p = 0.116, specificity p = 0.047 |
 
 ## E. Robustness and per-sex results (recorded, not yet interpreted; add to section D after review)
 
