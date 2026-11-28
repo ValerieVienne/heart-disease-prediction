@@ -2,6 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Working rules
+
+- **Before changing anything,** read `FEATURES.md`, `DECISIONS.md` and `TESTS.md`.
+- **After a change,** update them and re-check the numbers in `TESTS.md`.
+- **One branch per task.** Create a branch from `main` before editing, and keep its code and related doc changes together. Do only that task, and list other gaps as later tasks.
+- **The user reviews the diff first.** Leave changes uncommitted unless the user asks you to commit.
+
 ## Commands
 
 Python 3.12, with the virtual environment in `.venv/`. Commands are for PowerShell.
