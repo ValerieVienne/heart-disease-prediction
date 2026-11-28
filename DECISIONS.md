@@ -105,13 +105,12 @@ Over 100 repeated folds, one-hot changes AUC by +0.009 (standard deviation 0.017
 **D26 · No score when `ca` or `thal` is missing (option A)** · active (for now), supersedes D23
 The planned app shows no risk score and names the missing result. It never fills these two silently at prediction time. A reduced model (option B) is not used: it needs its own threshold, tiers, calibration, error and subgroup checks and final test on the same small data. Revisit if the tool should help decide who gets these tests; that changes the use case (D1 to D3, especially D2). D5 still applies to gaps in the training data. Not implemented yet; other missing inputs are not decided. (Checklist 9, TESTS D14)
 
-**D27 · Final test: how to treat patients with a missing `ca` or `thal`** · open (confirm before step 14)
-Proposal in line with D26: score only test patients with both results, and report how many get no score. Document that training and cross-validation results include filled-in gaps.
+**D27 · Final test: how to treat patients with a missing `ca` or `thal`** · active (confirmed by the author 2026-11-28, before any test-set scoring)
+In line with D26: score only test patients with both results, and report how many get no score. The final results then describe only patients with both results. Document that training and cross-validation results include filled-in gaps.
 
 **D28 · This is a portfolio project, not a clinical tool** · active
 The README states that interpretations are based on this data, were developed with AI help, and need validation and refinement by medical professionals before any real-life application or product. Keep this disclaimer in the README, the future app and the model card.
 
 ## Open questions
-- Treatment of missing `ca` or `thal` in the final test (D27).
 - What the app does when other inputs are missing.
 - Final test-set number and chosen model/tier definition: pending.

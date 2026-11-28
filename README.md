@@ -126,6 +126,8 @@ When `ca` and `thal` were removed for every patient and filled in automatically,
 
 This rule is a design decision. It is **not implemented in code yet**: the notebook pipeline still fills missing values automatically. It covers `ca` and `thal` only; handling of other missing inputs is not decided.
 
+**Rule for the final test (fixed before any test-set scoring):** only test patients with both `ca` and `thal` are scored, and the number who get no score is reported. The final results will therefore describe only patients with both values. Training and cross-validation results include filled-in gaps.
+
 ## Limitations
 
 - **Small dataset:** 303 patients from the Cleveland subset, with few women. Many subgroup results have wide uncertainty.
