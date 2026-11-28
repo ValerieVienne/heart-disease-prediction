@@ -119,11 +119,17 @@ Reason: the notebook is the main version (D20), and a second copy of the code co
 
 ## Final evaluation
 
-**D30 · The final model is fitted on the 183 training patients only** · active (approved by the author 2026-11-28)
+**D30 · The final model is fitted on the 183 training patients only** · superseded by D32
 Not refitted with the 60 validation patients. The threshold, tiers and checks were developed with the 183; adding data would change the model without a separate check of them. Cost: less training data. (`FINAL_TEST_PLAN.md` section 3)
 
 **D31 · The final evaluation follows a plan written before scoring** · active (approved by the author 2026-11-28)
 `FINAL_TEST_PLAN.md` fixes the model, threshold, tiers, who is scored, measures, intervals and how results are read. No model or threshold change in response to the result. The test set is not completely unseen, because the initial exploration used all 303 patients; this is disclosed with the results.
+
+**D32 · The final model is fitted on the 243 training and validation patients** · active (approved by the author 2026-11-28), supersedes D30
+Common practice after development, and about 33% more training data on a small dataset; better performance is not guaranteed. The test set is not included. Earlier explanation, subgroup and robustness results describe the 183-patient model. (`FINAL_TEST_PLAN.md` sections 3 and 10)
+
+**D33 · Threshold rule for the final model: minimum cross-validated recall 80%** · active (approved by the author 2026-11-28)
+On 243-patient out-of-fold predictions, keep 0.30 if at least 89 of 111 sick patients are flagged; otherwise use the first of 0.25 and 0.20 that reaches this; if neither does, use 0.20 and report that the minimum was not met. Tier cut-offs are 0.10 and the chosen threshold. 80% is a project choice, not medically validated. It was set knowing the validation and 183-patient results, but before any 243-patient cross-validation. D13 still describes how the development threshold was examined. (`FINAL_TEST_PLAN.md` section 3)
 
 ## Open questions
 - What the app does when other inputs are missing.
