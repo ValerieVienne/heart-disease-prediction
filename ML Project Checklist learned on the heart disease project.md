@@ -422,6 +422,32 @@ for code, label in [(0, "women"), (1, "men")]:
           "recall:", round(recall_g, 3), "specificity:", round(specificity_g, 3))
 ```
 
+### Per-sex feature analysis: testing the hypothesis
+
+- [ ] **Compare weights only in the same unit.** If each group is scaled with its own spread, the weights are not directly comparable. Use one shared scaling.
+- [ ] **Put an interval on the difference between groups,** not only a number in each group. Two weights that look different, even with opposite signs, can be compatible with no difference.
+- [ ] **Count events per weight** in the smaller group. With very few, individual weights are unreliable.
+- [ ] **Count your comparisons.** Among many 95% intervals, one can exclude zero by chance.
+- [ ] **Check that the data can answer the question:** are the outcome and the symptoms in the hypothesis really recorded?
+
+**Heart project results** (183 training patients; bootstrap with 2000 resamples within each group):
+
+| Question | Result | Reading |
+| --- | --- | --- |
+| Do the 12 weights differ? (shared scaling) | All 12 intervals for women minus men include zero | No reliable difference; too little data to rule one out |
+| Women's own model | 12 weights, 16 sick patients (about 1.3 per weight; rough guide 10 or more) | Do not interpret single weights |
+| Resting blood pressure, sick minus healthy | Women +16.9 mmHg, men +0.5; difference 16.4 (3.7 to 28.6) | The only numeric gap that excludes zero, among 18 comparisons, not adjusted for age: a lead |
+| Maximum heart rate, sick minus healthy | Women -7.5, men -21.7; difference 14.2 (-0.9 to 28.4) | Possibly smaller gap in women, not established |
+| Sick with chest pain type 4 | Women 13 of 16, men 46 of 68 | Counts only, suggests |
+| Sick with exercise-induced angina | Women 6 of 16, men 36 of 68 | Counts only, suggests |
+| Sick with a normal `thal` result | Women 7 of 16, men 15 of 68 | Counts only, suggests |
+| Ranking by the shared model (AUC) | Women 0.848 (0.719 to 0.948), men 0.848 (0.775 to 0.915) | Similar, with wide uncertainty for women |
+| One model per sex, without `sex` (AUC) | Women 0.839 ± 0.047, men 0.837 ± 0.087 | No clear gain; only roughly comparable with the line above |
+
+**Interpretation.** The data cannot tell whether the features matter differently for women and men. The hypothesis stays open. The recall gap at threshold 0.30 comes with similar ranking in both groups and lower scores for women overall. The idea about atypical heart attack symptoms cannot be tested here: the label is artery narrowing on angiography, not heart attacks, symptoms are limited to `cp` and `exang`, and all patients were referred for testing.
+
+README wording: we compared features and model weights for women and men. With only 16 sick women in the training data, we found no reliable difference in the weights, and we could not rule one out. Some descriptive patterns, such as higher resting blood pressure in sick women, are leads to test on more data.
+
 ### Own-it answers (Milestone 5)
 
 - **What does calibrated mean?** Predicted probabilities match observed frequencies: among patients given about 30%, about 30% are sick.

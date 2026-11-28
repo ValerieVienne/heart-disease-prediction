@@ -18,7 +18,7 @@ Status: `done` = code and interpretation written · `code only` = in the noteboo
 | 9 | Error analysis | done | The 5 sick patients in the low tier compared with reference groups | 7 |
 | 10 | Performance by sex | done (first pass) | Recall and specificity per group at threshold 0.30, with intervals | 7 |
 | 11 | Explainability (weights, SHAP) | done | Weights, odds ratios and 3 SHAP plots saved; stability checks; "do the top features make medical sense?" answered (no clinician review) | 8 |
-| 12 | Per-sex feature analysis | code only | Group averages, per-group AUC with bootstrap, one model per sex; results not yet written | 7 (next hypothesis) |
+| 12 | Per-sex feature analysis | done | Group averages, per-group AUC with bootstrap, one model per sex, intervals for the differences; interpretation written (hypothesis stays open) | 7 |
 | 13 | Robustness | code only | Permutation importance, missing-input test, dropped features, one-hot logreg; results not yet written | 9 |
 | 14 | Final test-set evaluation | planned | Test set scored once, at the very end, with the chosen model and tiers | 3 |
 | 15 | Notebook version | done | Script restructured into cells, every number identical to the script run | n/a |
