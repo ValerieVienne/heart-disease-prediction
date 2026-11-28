@@ -22,7 +22,7 @@ Status: `done` = code and interpretation written · `code only` = in the noteboo
 | 13 | Robustness | done | Permutation importance, missing-input test (with recall at 0.30), dropped features, one-hot logreg; interpretation written | 9 |
 | 14 | Final test-set evaluation | planned | Test set scored once, at the very end, with the chosen model and tiers | 3 |
 | 15 | Notebook version | done | Script restructured into cells, every number identical to the script run | n/a |
-| 16 | Tests | planned | `TESTS.md` checks turned into runnable pytest checks | n/a |
+| 16 | Tests | done | `TESTS.md` checks turned into runnable pytest checks (offline; CI not set up) | n/a |
 | 17 | App, model card, README | planned | Streamlit app, model card, README with limitations (first README written, to be updated after step 14; app and model card not started) | 9 |
 | 18 | Performance by age group | done | Recall, specificity and AUC with intervals for 3 age groups at threshold 0.30; interpretation written | 7 |
 

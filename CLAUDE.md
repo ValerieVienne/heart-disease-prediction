@@ -22,12 +22,20 @@ Python 3.12, with the virtual environment in `.venv/`. Commands are for PowerShe
 
 # Run the whole notebook from top to bottom and save its outputs
 .\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace heart_disease_data_exploration.ipynb
+
+# Run all tests (offline, about 2 minutes)
+.\.venv\Scripts\python.exe -m pytest
+
+# Run one test (it still executes the notebook once if the test needs results)
+.\.venv\Scripts\python.exe -m pytest -k test_d8_by_sex
 ```
 
 - The notebook downloads the UCI Heart Disease dataset (`fetch_ucirepo(id=45)`) on each run, so it needs network access.
 - When run from the project root, the notebook overwrites the tracked files `shap_bar.png`, `shap_beeswarm.png` and `shap_missed_patient.png`.
 - Outputs are saved in the notebook. After changing code, rerun it from top to bottom so the saved outputs match the code.
-- There are no tests or lint configuration yet. `requirements.txt` also lists packages that no code uses yet (Streamlit, pytest, joblib, python-dotenv, Jupyter, seaborn).
+- Tests execute the notebook's code cells in order (`tests/conftest.py`) with the cached data in `tests/data/`, and find cells by a text marker that must match exactly one cell. The saved outputs are not tested.
+- `test_b5_...` allows only known lines mentioning the test set. Change it only deliberately, as for the final evaluation (`DECISIONS.md` D27).
+- There is no lint configuration or CI. `requirements.txt` also lists packages that nothing uses yet (Streamlit, joblib, python-dotenv, seaborn).
 
 ## Architecture
 

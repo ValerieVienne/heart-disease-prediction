@@ -111,6 +111,12 @@ In line with D26: score only test patients with both results, and report how man
 **D28 · This is a portfolio project, not a clinical tool** · active
 The README states that interpretations are based on this data, were developed with AI help, and need validation and refinement by medical professionals before any real-life application or product. Keep this disclaimer in the README, the future app and the model card.
 
+## Testing
+
+**D29 · Tests run the notebook cells; no copy of the analysis code** · active
+`tests/` executes the real code cells in order, offline, with a cached copy of the dataset (`tests/data/`, CC BY 4.0). This replaces the earlier plan to move loading and splitting into functions.
+Reason: the notebook is the main version (D20), and a second copy of the code could drift. Cost: every test run executes the whole notebook (about 2 minutes), and tests find cells by text, so renaming code can require updating a test. (TESTS H)
+
 ## Open questions
 - What the app does when other inputs are missing.
 - Final test-set number and chosen model/tier definition: pending.
