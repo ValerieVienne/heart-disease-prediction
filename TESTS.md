@@ -47,6 +47,8 @@ Tolerance: with the same seed and library versions the numbers should match exac
 | D7 | Tier calibration (mean predicted vs share sick) | low 4.3% vs 11.9% · medium 17.5% vs 19.5% · high 74.1% vs 71.0% |
 | D8 | By sex, threshold 0.30 | women 63 patients, 16 sick, recall 68.8%, specificity 80.9% · men 120 patients, 68 sick, recall 88.2%, specificity 61.5% |
 | D9 | Sex gap uncertainty, threshold 0.30 | 95% recall interval (Wilson): women 44.4% to 85.8%, men 78.5% to 93.9% · Fisher's exact test, two-sided: recall p = 0.116, specificity p = 0.047 |
+| D10 | Weights with 95% bootstrap interval excluding zero (2000 resamples, seed 42) | `ca` 1.27 (0.73 to 2.02) · `sex` 0.83 (0.37 to 1.52) · `slope` 0.60 (0.06 to 1.23) · `thal` 0.54 (0.15 to 1.15) · `cp` 0.51 (0.11 to 1.13); all other intervals include zero (`chol` lower bound -0.00) |
+| D11 | Odds ratio per real unit · missed patient (row 44) | `sex` 5.8 · `ca` 4.5 · final model 7.7%, out-of-fold 3.5% |
 
 ## E. Robustness and per-sex results (recorded, not yet interpreted; add to section D after review)
 

@@ -81,6 +81,11 @@ Even in the lowest tier about 1 patient in 8 was sick.
 `heart_disease_data_exploration.ipynb` holds code, outputs, graphs and interpretations. Code was copied unchanged from the script, which stays as an untouched reference.
 Reason: notebooks are common in data science and keep results next to their interpretation. (FEATURES step 15, TESTS G)
 
+## Explainability
+
+**D21 · Explanations describe the model, not causes; uncertain signs are not interpreted** · active
+If a weight's 95% bootstrap interval includes zero, its sign is not given a medical meaning (this covers the negative weights of `age` and `fbs`). Odds ratios are quoted per real unit or clearly marked as per standard deviation. (Checklist 8)
+
 ## Open questions
 - One-hot encoding of code columns: code exists, result not yet written down.
 - Final test-set number and chosen model/tier definition: pending.

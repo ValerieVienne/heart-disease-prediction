@@ -4,7 +4,7 @@ Oct 25, 2026 · @Valerie
 
 A reusable checklist for any supervised ML project, built step by step on the heart disease risk model. Each step has the question to ask, why it matters, how to do it, and what we found in this project. Copy the checklist for a new project and fill in your own answers.
 
-- Status: steps 1 to 7 are written; steps 8 to 9 are filled in as we reach them.
+- Status: steps 1 to 8 are written; step 9 is filled in as we reach it.
 
 ## 1. Frame the problem
 
@@ -428,12 +428,51 @@ for code, label in [(0, "women"), (1, "men")]:
 - **Why does a risk score need it?** Tiers and messages to patients quote the number; a systematic gap misleads, most dangerously when risk is underestimated.
 - **Absolute or relative gap?** Name which one you mean. In the lowest tier a small absolute gap can be a large relative one.
 
-## 8 to 9. Still to write as we reach them
+## 8. Explainability
+
+An explanation shows how the model calculates its score, not what causes the disease. Check whether it is stable and makes sense before you quote it.
+
+- [ ] **Look at the whole model and at single cases:** weights or SHAP values for all patients, then a plot for one patient, ideally a wrong prediction.
+- [ ] **Know the unit.** After scaling, an odds ratio is per standard deviation, not per real unit. For a yes/no column such as `sex`, convert it before you quote it.
+- [ ] **Do not count the same evidence twice.** For a linear model, this SHAP value is the weight times the distance from the average, so it agrees with the weights by construction.
+- [ ] **Check stability** with a bootstrap interval for each weight. If the interval includes zero, do not interpret the sign.
+- [ ] **Compare each weight with the feature used alone.** A changed sign often means that correlated features share the signal.
+- [ ] **Check how categories are coded.** A single weight assumes that each step in the code number has the same effect.
+- [ ] **Check which model a single-case plot explains.** A final model trained on that patient gives a different probability from the out-of-fold one.
+- [ ] **Ask whether it makes medical sense,** and whether each strong feature is available at prediction time. Ask a domain expert to review.
+
+### Heart project results (logistic regression, 183 training patients)
+
+| Feature | Weight (95% bootstrap interval) | Feature used alone | Does it make sense? |
+| --- | --- | --- | --- |
+| `ca` | 1.27 (0.73 to 2.02) | 1.16 | Plausible: more vessels coloured, higher risk. Needs a clinical imaging test |
+| `sex` | 0.83 (0.37 to 1.52) | 0.62 | Men higher: plausible direction. The size may reflect referral |
+| `slope` | 0.60 (0.06 to 1.23) | 0.87 | Plausible: flat or downsloping ST segment, higher risk |
+| `thal` | 0.54 (0.15 to 1.15) | 1.11 | Plausible: a defect, higher risk |
+| `cp` | 0.51 (0.11 to 1.13) | 0.78 | No symptoms (type 4) highest: looks backwards, probably referral selection |
+| `chol` | 0.41 (-0.00 to 1.09) | 0.20 | Expected direction, borderline |
+| `age` | -0.12 (-0.58 to 0.40) | 0.43 | Sign flips when combined with other features: do not interpret |
+| `fbs` | -0.22 (-0.66 to 0.21) | 0.10 | Weak alone, interval includes zero: do not interpret |
+
+The intervals for `thalach` (-0.26), `trestbps` (0.31), `exang` (0.19), `restecg` (0.12) and `oldpeak` (0.10) also include zero. All except `restecg` point the expected way; `restecg` was not judged, because it is a category code.
+
+**Interpretation.**
+
+- The model relies mostly on `ca`, `sex`, `slope`, `thal` and `cp`. For four of them the direction is plausible; chest pain type probably reflects how patients were referred.
+- In real units, the odds are about 5.8 times higher for a man than for a woman, and about 4.5 times higher per extra vessel, with other features equal. The 2.30 and 3.54 printed earlier are per standard deviation.
+- Category codes distort the model: `cp` type 1 gets the lowest contribution although 38% of those patients were sick, more than type 2 (21%) or 3 (24%). `slope` code 2 to 3 adds as much as 1 to 2, while the sick share goes from 24% to 65% to 70% (only 10 patients in code 3).
+- Missed patient (row 44, a woman aged 61): being a woman, `ca` = 0, `slope` = 1 and a normal `thal` outweigh high cholesterol (330) and chest pain type 4. The final model gives her 7.7%; out-of-fold it was 3.5%. One patient cannot show how the model treats women in general.
+
+**Limits:** small sample, weights shrunk by regularisation, approximate bootstrap intervals, correlated features, and no clinician review of the plausibility judgements.
+
+README wording: the model relied mostly on the number of vessels coloured, sex, two stress-test results and chest pain type. Most directions were plausible, but chest pain type probably reflects referral selection. Small weights, including unexpected negative ones for age and fasting blood sugar, were too uncertain to interpret. These explanations describe the model, not the causes of disease.
+
+## 9. Still to write
 
 Each item gets its questions, answers and interpretations from the heart project once we have done it.
 
 - [ ] **5. Baselines:** done, see section 5 above.
 - [ ] **6. Stronger models:** done, see section 6 above.
 - [ ] **7. Calibration:** done, see section 7 above.
-- [ ] **8. Explainability:** SHAP globally and per patient; do the top features make medical sense?
+- [ ] **8. Explainability:** done, see section 8 above.
 - [ ] **9. Fairness, robustness and delivery:** performance by sex and age group, sensitivity to missing inputs, then the app, the model card and the README.
