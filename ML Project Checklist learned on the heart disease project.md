@@ -578,4 +578,4 @@ Each item gets its questions, answers and interpretations from the heart project
 - [ ] **7. Calibration:** done, see section 7 above.
 - [ ] **8. Explainability:** done, see section 8 above.
 - [ ] **9. Robustness:** done, see section 9 above.
-- [ ] **10. Delivery:** the app, the model card and the README (performance by sex and age group is in section 7).
+- [ ] **10. Delivery:** done (README, model card, local app). For an app: apply the input rules before the model, keep the limits visible beside the results, test that the app's model matches the analysis, and look at every screen, because passing tests did not reveal broken chart layouts here.

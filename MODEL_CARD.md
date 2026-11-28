@@ -15,7 +15,7 @@
 | Preprocessing | Missing values filled with the most frequent training value, then standard scaling, in one scikit-learn pipeline |
 | Output | A score between 0 and 1, treated as the predicted probability of disease, plus a flag and a risk tier |
 | Software | Python 3.12, scikit-learn 1.9.1, NumPy 2.5.4, pandas 3.1.0 (final test run) |
-| Where it is | Defined and fitted in [the notebook](heart_disease_data_exploration.ipynb), sections 13 and 14. No saved model file or app exists |
+| Where it is | Defined and fitted in [the notebook](heart_disease_data_exploration.ipynb), sections 13 and 14. A [local Streamlit demo](app.py) refits the same model when it starts; a test checks that it matches. No saved model file; not published online |
 
 ### Decision rules
 
@@ -25,10 +25,10 @@
 | Low tier | Up to 0.10 |
 | Medium tier | Above 0.10, up to 0.30 |
 | High tier | Above 0.30 |
-| Missing `ca` or `thal` | **No score**; name the missing result (design decision, not yet implemented in an app) |
-| Other missing inputs | **Not decided** |
+| Any of the 13 inputs missing or invalid | **No score** in the app; the inputs are named (D26, D35) |
+| A number outside the training range | The app shows the estimate with a warning that it is unreliable (D36) |
 
-A probability of exactly 0.30 is flagged and falls in the medium tier. The notebook pipeline itself would fill any missing value automatically, so a future app must apply the missing-input rules before calling the model.
+A probability of exactly 0.30 is flagged and falls in the medium tier. The pipeline itself would fill any missing value automatically, so the app applies the input rules before calling the model. Anyone using the model another way must do the same.
 
 ## Intended use
 
@@ -156,7 +156,7 @@ The test recall is higher than this cross-validation value, which lies below the
 | `thal` filled automatically | 78.6% | 75.8% | 18 |
 | Both filled automatically | **58.3%** | 84.8% | **35** |
 
-This removed the inputs for every patient. It is why no score should be given without `ca` and `thal`. A reduced model without them is not used: it would need its own threshold, tiers and validation. How other missing inputs should be handled is not decided.
+This removed the inputs for every patient. It is why no score should be given without `ca` and `thal`. A reduced model without them is not used: it would need its own threshold, tiers and validation. Filling in other missing inputs was not checked well enough to rely on it, so the app requires all 13.
 
 ## Limitations and risks
 

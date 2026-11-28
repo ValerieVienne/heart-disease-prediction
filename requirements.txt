@@ -22,7 +22,8 @@ ipykernel>=6.29
 nbformat>=5.9
 
 # App, saving models, tests, secrets
-streamlit>=1.38
+streamlit>=1.50
+altair>=5.0
 joblib>=1.4
 pytest>=8.0
 python-dotenv>=1.0

@@ -23,7 +23,7 @@ If you are worried about your health, talk to a medical professional.
 | Final test-set evaluation | Done once, following a [plan](FINAL_TEST_PLAN.md) committed beforehand |
 | Automated tests | Done: pytest checks of data, split, leakage safeguards and recorded results ([TESTS.md](TESTS.md)). No CI yet |
 | Model card | [MODEL_CARD.md](MODEL_CARD.md) |
-| App | Planned. **There is no app yet** |
+| App | A local Streamlit demo (see below). Not published online |
 
 ## Final test result
 
@@ -139,7 +139,7 @@ When `ca` and `thal` were removed for every patient and filled in automatically,
 
 ## 🛑 Design decision: no score without `ca` and `thal`
 
-**If `ca` or `thal` is missing, the planned app will show no risk score** and will say which result is missing. This is option A, chosen for now.
+**If `ca` or `thal` is missing, the app shows no risk score** and says which result is missing. This is option A, chosen for now.
 
 | | Option A: show no score (**chosen**) | Option B: use a reduced model (not for now) |
 |---|---|---|
@@ -152,7 +152,7 @@ When `ca` and `thal` were removed for every patient and filled in automatically,
 
 **When to revisit:** if the tool should help decide *who gets these tests*, it must work without them. That is a different use case, which would need a new problem definition, only inputs available at that stage, and its own validation. The current test set has been used, so an independent final test of a new model would need new data.
 
-This rule is a design decision. It is **not implemented in code yet**: the notebook pipeline still fills missing values automatically. It covers `ca` and `thal` only; handling of other missing inputs is not decided.
+The app implements this rule and extends it: **it shows no score if any of the 13 inputs is missing** (D35). The notebook pipeline on its own would still fill missing values, so the app checks the inputs before calling the model.
 
 **Rule for the final test (fixed before any test-set scoring):** only test patients with both `ca` and `thal` are scored, and the number who get no score is reported. The final results will therefore describe only patients with both values. Training and cross-validation results include filled-in gaps.
 
@@ -183,6 +183,14 @@ jupyter lab heart_disease_data_exploration.ipynb
 
 Run the cells from top to bottom. Running from the project folder overwrites the three `shap_*.png` images. `requirements.txt` sets minimum versions, so newer libraries may give slightly different numbers.
 
+## Run the app
+
+```powershell
+streamlit run app.py
+```
+
+A browser tab opens on your computer. The app is a **portfolio demonstration, not for medical use**. It has four parts: try the model (with made-up examples and a chart of what moved each estimate), how it works, how good it is, and limits and fairness. It shows no score unless all 13 inputs are valid, and warns when a number is outside the range seen in training. It does not save what you enter. It fits the final model on the 243 training and validation patients when it starts, and never scores the test patients.
+
 ## Run the tests
 
 ```powershell
@@ -203,6 +211,9 @@ The tests run the notebook's code offline on a cached copy of the dataset (about
 | [MODEL_CARD.md](MODEL_CARD.md) | Intended use, performance and limitations of the model |
 | [TESTS.md](TESTS.md) | Values that must not change silently |
 | [tests/](tests/) | Pytest checks and the cached dataset (CC BY 4.0) |
+| [app.py](app.py) | The Streamlit app's screens |
+| [heart_model.py](heart_model.py) | The final model and the app's input and decision rules |
+| [app_charts.py](app_charts.py), [app_results.py](app_results.py) | The app's charts and the recorded results it shows |
 
 ## What real-world use would require
 
@@ -223,6 +234,7 @@ The tests run the notebook's code offline on a cached copy of the dataset (about
 | SciPy | Confidence intervals and Fisher's exact test |
 | Matplotlib, Jupyter | Graphs and notebook |
 | ucimlrepo | Dataset download |
+| Streamlit, Altair | App and interactive charts |
 
 ## Credits
 

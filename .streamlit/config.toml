@@ -1,0 +1,11 @@
+[theme]
+# The chart colours were checked for a light background.
+base = "light"
+primaryColor = "#2a78d6"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+# Only reachable from this computer.
+address = "localhost"

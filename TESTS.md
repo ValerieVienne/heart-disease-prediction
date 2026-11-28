@@ -79,6 +79,18 @@ Source: notebook run of 2026-11-28 (scikit-learn 1.9.1, XGBoost 3.4.1, SHAP 0.54
 | E5 | AUC per sex, out-of-fold predictions of the shared model (95% bootstrap interval) | women 0.848 (0.719 to 0.948), 63 patients, 16 sick · men 0.848 (0.775 to 0.915), 120 patients, 68 sick |
 | E6 | One model per sex without the `sex` column, 4-fold CV ROC-AUC | women 0.839 ± 0.047 · men 0.837 ± 0.087 |
 
+## I. App (`tests/test_app.py`)
+
+| ID | Check | Expected | Linked decision |
+|----|-------|----------|-----------------|
+| I1 | Input rules | no score if any of the 13 inputs is missing or invalid; warning outside the training range | D26, D35, D36 |
+| I2 | Decision rules | low up to 0.10, medium up to 0.30, high above; flag at 0.30 or higher; the bars add up to the estimate | D33 |
+| I3 | Model | the app's model equals the notebook's final model, fitted on 243 patients without test patients; examples match no dataset row | D32, D37 |
+| I4 | Numbers shown | the copied results match the notebook | D37 |
+| I5 | Screens | starts blank with the disclaimer and no score; an example gives a score; clearing one input removes it; the low tier says low risk does not mean healthy | D19, D28 |
+
+Chart layout is checked by looking at the app, not by tests.
+
 ## F. Hardcoded numbers in the notebook
 The notebook code and interpretation cells contain counts such as `/84`, `/99`, "183 training patients" and "5 sick patients in the low tier". If the split, model or tier cutoffs change, update these and the expected values above in the same commit.
 
