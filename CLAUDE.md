@@ -64,6 +64,7 @@ The sections run in this order:
 
 There are two entry points that share the screens in `app_ui.py`: `app.py` (full app for the user's computer) and `demo/streamlit_app.py` (public demo). Input rules, tiers and the model's arithmetic are in `heart_rules.py` (NumPy and pandas only), model fitting in `heart_model.py`, charts in `app_charts.py`, and copied result numbers in `app_results.py`. When the notebook's results or final model change, update these and rerun `export_demo_model.py`; `tests/test_app.py` compares them with the notebook.
 
+- **The public demo is live** at https://heart-disease-prediction-7bwrv8zrvh3fwggqsqekfp.streamlit.app/ (D40). It is deployed from `main`, so treat a push that touches `demo/`, the shared modules or `.streamlit/config.toml` as a change to the live app, and check the site afterwards.
 - **The public demo must never offer a way to type or upload data** (the hosting terms bar health information, D38). It must not import `heart_model` or scikit-learn, or read data files. `demo/requirements.txt` pins only what it needs; add any new import of the shared modules there.
 - `app.py` shows input fields only on `localhost` (D39). Do not set `server.address` in `.streamlit/config.toml`.
 - Keep the disclaimer visible, give no score unless all 13 inputs are valid (D35), and never score or load the test patients in app code (D37).

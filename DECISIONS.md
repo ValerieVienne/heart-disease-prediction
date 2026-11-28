@@ -151,5 +151,8 @@ Streamlit Community Cloud's terms (last updated November 2025, read 2026-11-28) 
 **D39 · The full app shows input fields only when started for this computer** · active
 `app.py` offers input fields only if `server.address` is `localhost` or `127.0.0.1`; otherwise it shows the examples-only screens. This guards against hosting it with input fields by mistake. The address is no longer set in `.streamlit/config.toml`, because that would stop a hosted demo from starting. So the local command is `streamlit run app.py --server.address localhost`. The guard cannot detect other ways of exposing a local app, such as a tunnel or proxy.
 
+**D40 · The examples-only demo is published** · active (published by the author, 2026-11-28)
+https://heart-disease-prediction-7bwrv8zrvh3fwggqsqekfp.streamlit.app/
+Deployed from `main`, file `demo/streamlit_app.py`. Checked signed out in headless Chrome on the same day: disclaimer and explanation visible, no typing or upload fields apart from the search in the two fixed choice lists (a typed value is not accepted), all three profiles, the no-score rule and all four tabs work. In that automated check, the profile list did not open on the first click after loading; the next click worked. Pushes to `main` that touch the demo or the shared modules can change the live app, so check it after such a push. The cautions in D38 still apply.
+
 ## Open questions
-- Publishing the public demo: not done yet.
