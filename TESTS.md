@@ -88,6 +88,9 @@ Source: notebook run of 2026-11-28 (scikit-learn 1.9.1, XGBoost 3.4.1, SHAP 0.54
 | I3 | Model | the app's model equals the notebook's final model, fitted on 243 patients without test patients; examples match no dataset row | D32, D37 |
 | I4 | Numbers shown | the copied results match the notebook | D37 |
 | I5 | Screens | starts blank with the disclaimer and no score; an example gives a score; clearing one input removes it; the low tier says low risk does not mean healthy | D19, D28 |
+| I6 | Public demo | no way to type or upload data; three made-up profiles covering all tiers, inside the training range; explains why and how to run locally; switching inputs off removes the score | D38 |
+| I7 | Public demo model | saved settings equal the notebook's final model and contain no records; same estimates as the full app; reads no data file; needs neither scikit-learn nor the fitting code; four pinned packages | D38 |
+| I8 | Full app guard | no input fields unless the address is this computer; no address in the shared config; the app's arithmetic equals the pipeline | D39 |
 
 Chart layout is checked by looking at the app, not by tests.
 

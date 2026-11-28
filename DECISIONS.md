@@ -143,7 +143,13 @@ Extends D26 to all inputs. One clear rule, and nothing is filled in silently. Fi
 Number fields reject values outside wide typing limits (not medical limits). A number outside the range seen among the 243 training patients still gets an estimate, with a warning that it is unreliable.
 
 **D37 · The app refits the final model and shows recorded results** · active
-`heart_model.py` repeats the split, drops the test patients and fits the same pipeline on 243 patients; a test checks that it equals the notebook's final model. Result numbers are copied into `app_results.py` and tested against the notebook, so opening the app never scores the test set. No saved model file. This is a second copy of a few lines of model code, kept in step by that test (compare D29).
+`heart_model.py` repeats the split, drops the test patients and fits the same pipeline on 243 patients; a test checks that it equals the notebook's final model. Result numbers are copied into `app_results.py` and tested against the notebook, so opening the app never scores the test set. This is a second copy of a few lines of model code, kept in step by that test (compare D29). The full app saves no model file; the public demo uses saved settings (D38).
+
+**D38 · The public demo shows made-up examples only** · active (option A, chosen by the author 2026-11-28)
+Streamlit Community Cloud's terms (last updated November 2025, read 2026-11-28) say a shared app cannot process health information. The demo (`demo/streamlit_app.py`) therefore has no fields to type or upload data: visitors pick one of three made-up profiles and can switch inputs off. It explains why and recommends running the full app locally. It loads saved averages and weights (`demo/model_parameters.json`), no patient records, and needs only the four packages pinned in `demo/requirements.txt`. This lowers the risk but is not a legal assessment: the terms are broadly worded, the model was trained on health records, and the public repository contains the dataset copy. The terms also limit apps that process personal information to personal, non-commercial use. Recheck the terms before publishing.
+
+**D39 · The full app shows input fields only when started for this computer** · active
+`app.py` offers input fields only if `server.address` is `localhost` or `127.0.0.1`; otherwise it shows the examples-only screens. This guards against hosting it with input fields by mistake. The address is no longer set in `.streamlit/config.toml`, because that would stop a hosted demo from starting. So the local command is `streamlit run app.py --server.address localhost`. The guard cannot detect other ways of exposing a local app, such as a tunnel or proxy.
 
 ## Open questions
-- Whether to publish the app online, and how.
+- Publishing the public demo: not done yet.

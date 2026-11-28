@@ -24,8 +24,12 @@ Python 3.12, with the virtual environment in `.venv/`. Commands are for PowerShe
 # Run the whole notebook from top to bottom and save its outputs
 .\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace heart_disease_data_exploration.ipynb
 
-# Run the app locally
-.\.venv\Scripts\python.exe -m streamlit run app.py
+# Run the full app (without --server.address localhost it shows examples only)
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address localhost
+
+# Preview the public demo, and re-save its model settings if the final model changes
+.\.venv\Scripts\python.exe -m streamlit run demo/streamlit_app.py
+.\.venv\Scripts\python.exe export_demo_model.py
 
 # Run all tests (offline, about 2 minutes)
 .\.venv\Scripts\python.exe -m pytest
@@ -58,7 +62,12 @@ The sections run in this order:
 
 ### App
 
-`app.py` holds only the screens. Input rules, tiers and the model are in `heart_model.py`, charts in `app_charts.py`, and copied result numbers in `app_results.py`. When the notebook's results or final model change, update these; `tests/test_app.py` compares them with the notebook. Keep the disclaimer visible, give no score unless all 13 inputs are valid (D35), and never score or load the test patients in app code (D37). Tests of the screens use Streamlit's `AppTest`; they do not check chart layout, so look at the app after changing a chart. The README shows screenshots from `docs/images/`; they are taken by hand or by a throwaway script, so retake them when the screens or numbers change, keeping warnings visible and using only made-up inputs.
+There are two entry points that share the screens in `app_ui.py`: `app.py` (full app for the user's computer) and `demo/streamlit_app.py` (public demo). Input rules, tiers and the model's arithmetic are in `heart_rules.py` (NumPy and pandas only), model fitting in `heart_model.py`, charts in `app_charts.py`, and copied result numbers in `app_results.py`. When the notebook's results or final model change, update these and rerun `export_demo_model.py`; `tests/test_app.py` compares them with the notebook.
+
+- **The public demo must never offer a way to type or upload data** (the hosting terms bar health information, D38). It must not import `heart_model` or scikit-learn, or read data files. `demo/requirements.txt` pins only what it needs; add any new import of the shared modules there.
+- `app.py` shows input fields only on `localhost` (D39). Do not set `server.address` in `.streamlit/config.toml`.
+- Keep the disclaimer visible, give no score unless all 13 inputs are valid (D35), and never score or load the test patients in app code (D37).
+- Tests of the screens use Streamlit's `AppTest`; they do not check chart layout, so look at the app after changing a chart. The README shows screenshots of the full app from `docs/images/`; they are taken by hand or by a throwaway script, so retake them when the screens or numbers change, keeping warnings visible and using only made-up inputs.
 
 ## Conventions to preserve
 

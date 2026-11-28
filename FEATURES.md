@@ -27,6 +27,7 @@ Status: `done` = code and interpretation written · `code only` = in the noteboo
 | 18 | Performance by age group | done | Recall, specificity and AUC with intervals for 3 age groups at threshold 0.30; interpretation written | 7 |
 | 19 | Final-model cross-validation and threshold rule | done | Cross-validation on 243 patients, rule D33 applied (0.30 kept), reference values recorded before test scoring | 6, 7 |
 | 20 | README app screenshots | done | Screenshots of the app in the README, with a made-up example and warnings kept visible | n/a |
+| 21 | Public examples-only demo | planned | Built and tested; still to be published by the author on Streamlit Community Cloud and checked online | n/a |
 
 ## Ideas not yet decided
 - Compare recall by sex again with more data or a sex-aware model.
