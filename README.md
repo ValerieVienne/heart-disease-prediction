@@ -21,7 +21,7 @@ If you are worried about your health, talk to a medical professional.
 |---|---|
 | Analysis on training and validation data | Done, in [the notebook](heart_disease_data_exploration.ipynb) |
 | Final test-set evaluation | **Not done yet.** The test set has not been used to score any model |
-| Automated tests | Planned. Checks are manual for now ([TESTS.md](TESTS.md)) |
+| Automated tests | Done: pytest checks of data, split, leakage safeguards and recorded results ([TESTS.md](TESTS.md)). No CI yet |
 | App and model card | Planned. **There is no app yet** |
 
 All results below are preliminary. None of them is a final test-set result.
@@ -126,6 +126,8 @@ When `ca` and `thal` were removed for every patient and filled in automatically,
 
 This rule is a design decision. It is **not implemented in code yet**: the notebook pipeline still fills missing values automatically. It covers `ca` and `thal` only; handling of other missing inputs is not decided.
 
+**Rule for the final test (fixed before any test-set scoring):** only test patients with both `ca` and `thal` are scored, and the number who get no score is reported. The final results will therefore describe only patients with both values. Training and cross-validation results include filled-in gaps.
+
 ## Limitations
 
 - **Small dataset:** 303 patients from the Cleveland subset, with few women. Many subgroup results have wide uncertainty.
@@ -150,6 +152,14 @@ jupyter lab heart_disease_data_exploration.ipynb
 
 Run the cells from top to bottom. Running from the project folder overwrites the three `shap_*.png` images. `requirements.txt` sets minimum versions, so newer libraries may give slightly different numbers.
 
+## Run the tests
+
+```powershell
+python -m pytest
+```
+
+The tests run the notebook's code offline on a cached copy of the dataset (about 2 minutes). They check that results stay the same, not that the model is correct or clinically valid.
+
 ## Project files
 
 | File | Content |
@@ -160,6 +170,7 @@ Run the cells from top to bottom. Running from the project folder overwrites the
 | [FEATURES.md](FEATURES.md) | Project steps and their state |
 | [DECISIONS.md](DECISIONS.md) | Why things are the way they are |
 | [TESTS.md](TESTS.md) | Values that must not change silently |
+| [tests/](tests/) | Pytest checks and the cached dataset (CC BY 4.0) |
 
 ## What real-world use would require
 

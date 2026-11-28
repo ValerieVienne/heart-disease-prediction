@@ -19,6 +19,7 @@ seaborn>=0.13
 # Notebooks
 jupyter>=1.0
 ipykernel>=6.29
+nbformat>=5.9
 
 # App, saving models, tests, secrets
 streamlit>=1.38

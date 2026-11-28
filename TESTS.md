@@ -1,9 +1,15 @@
 # TESTS.md: heart disease project
 
-What must stay true after any change. Right now these are **manual checks**: run the notebook and compare printed numbers with the "Expected" column. Later they become pytest tests (see the end).
+What must stay true after any change. Sections A to E are **automated with pytest** in `tests/`. Run them from the project folder:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+```
+
+The tests run the notebook's own code cells, offline, on a cached copy of the dataset (about 2 minutes). Check IDs appear in the test names. They do not check graphs, interpretation text or the saved notebook outputs. When an expected value changes on purpose, update this file and the test in the same commit.
 
 Source of the expected values: `ML Project Checklist learned on the heart disease project.md`.
-Tolerance: with the same seed and library versions the numbers should match exactly. After a library upgrade, allow ±0.005 on AUC and ±0.01 on recall or specificity, and note the new baseline in `DECISIONS.md`.
+Tolerance: with the same seed and library versions the numbers should match exactly, and the tests compare at the recorded precision. After a library upgrade, review any failure: allow ±0.005 on AUC and ±0.01 on recall or specificity, and note the new baseline in `DECISIONS.md`.
 
 ## A. Data
 
@@ -23,14 +29,14 @@ Tolerance: with the same seed and library versions the numbers should match exac
 | B2 | Share sick train / validation / test | 45.9% / 45.0% / 46.7% | D7 |
 | B3 | Train: sick and healthy | 84 and 99 | D7 |
 | B4 | Validation: sick and healthy | 27 and 33 | D7 |
-| B5 | The test set is not scored | No `.score`, `.predict`, `cross_val_*` or metric call uses `X_test` or `y_test` (search the notebook) | D8 |
+| B5 | The test set is not scored | No `.score`, `.predict`, `cross_val_*` or metric call uses `X_test` or `y_test`. The test allows only the known lines that split, summarise and impute them, and rejects models or metrics on the unsplit `X`, `y`, `df` | D8 |
 | B6 | Seed | `random_state=42` in both splits and in `StratifiedKFold` | D9 |
 
 ## C. Pipeline and leakage
 
 | ID | Check | Expected | Linked decision |
 |----|-------|----------|-----------------|
-| C1 | Imputer fitted on training data only | Every scored model is a `Pipeline` with the imputer inside | D10 |
+| C1 | Imputer fitted on training data only | Every scored model is a `Pipeline` with the imputer inside. Exceptions: the C2 leakage demo (scored on its own training data on purpose) and the per-sex weight models of step 12 (training data after pipeline preprocessing, never scored) | D10 |
 | C2 | Leakage demo still shows leakage | Score with `num` in the features is about 1.0; the real model never uses it | D4 |
 | C3 | No gaps after imputing | `pd.DataFrame(X_train_filled).isna().sum().sum() == 0` | D5 |
 
@@ -79,7 +85,7 @@ After converting the script to a notebook, run it top to bottom and confirm sect
 Result (2026-11-28): passed. The code lines are identical to the script (blank lines aside). The printed output matches the script run, except that two wide tables wrap differently.
 
 ## H. Order of work
-1. Run the script, compare with A to D by hand, tick or fix.
-2. Move the data loading and split into functions so they can be tested without plots.
-3. Turn sections A to D into pytest tests in a `tests/` folder, using a cached copy of the dataset so tests do not need network access.
-4. Add a CI run (GitHub Actions) once the tests pass locally.
+1. Done: compared the results with sections A to D by hand.
+2. Changed (D29): instead of moving loading and splitting into functions, the tests run the notebook cells themselves.
+3. Done: sections A to E are pytest tests in `tests/`, using the cached dataset in `tests/data/`.
+4. Next, not started: add a CI run (GitHub Actions).
