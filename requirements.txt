@@ -1,0 +1,26 @@
+# Heart disease risk model - Python 3.12
+# Install: pip install -r requirements.txt
+
+# Data
+ucimlrepo>=0.0.7
+pandas>=2.2
+numpy>=1.26
+
+# Modelling and evaluation
+scikit-learn>=1.5
+xgboost>=2.0
+shap>=0.46
+
+# Plots
+matplotlib>=3.8
+seaborn>=0.13
+
+# Notebooks
+jupyter>=1.0
+ipykernel>=6.29
+
+# App, saving models, tests, secrets
+streamlit>=1.38
+joblib>=1.4
+pytest>=8.0
+python-dotenv>=1.0
