@@ -128,8 +128,11 @@ This rule is a design decision. It is **not implemented in code yet**: the noteb
 
 **Rule for the final test (fixed before any test-set scoring):** only test patients with both `ca` and `thal` are scored, and the number who get no score is reported. The final results will therefore describe only patients with both values. Training and cross-validation results include filled-in gaps.
 
+The model, measures and rules for reading the result are set out in [FINAL_TEST_PLAN.md](FINAL_TEST_PLAN.md).
+
 ## Limitations
 
+- **The test set is not completely unseen:** the initial data exploration used all 303 patients, including those later assigned to the test set, and showed the diagnosis of the patients with missing `ca` or `thal`. No model has been scored on the test set.
 - **Small dataset:** 303 patients from the Cleveland subset, with few women. Many subgroup results have wide uncertainty.
 - **Referred patients:** disease rates and some patterns reflect who was sent for testing.
 - **Old data:** the dataset dates from 1989.

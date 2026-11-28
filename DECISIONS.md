@@ -117,6 +117,14 @@ The README states that interpretations are based on this data, were developed wi
 `tests/` executes the real code cells in order, offline, with a cached copy of the dataset (`tests/data/`, CC BY 4.0). This replaces the earlier plan to move loading and splitting into functions.
 Reason: the notebook is the main version (D20), and a second copy of the code could drift. Cost: every test run executes the whole notebook (about 2 minutes), and tests find cells by text, so renaming code can require updating a test. (TESTS H)
 
+## Final evaluation
+
+**D30 · The final model is fitted on the 183 training patients only** · active (approved by the author 2026-11-28)
+Not refitted with the 60 validation patients. The threshold, tiers and checks were developed with the 183; adding data would change the model without a separate check of them. Cost: less training data. (`FINAL_TEST_PLAN.md` section 3)
+
+**D31 · The final evaluation follows a plan written before scoring** · active (approved by the author 2026-11-28)
+`FINAL_TEST_PLAN.md` fixes the model, threshold, tiers, who is scored, measures, intervals and how results are read. No model or threshold change in response to the result. The test set is not completely unseen, because the initial exploration used all 303 patients; this is disclosed with the results.
+
 ## Open questions
 - What the app does when other inputs are missing.
 - Final test-set number and chosen model/tier definition: pending.
