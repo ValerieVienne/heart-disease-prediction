@@ -49,8 +49,10 @@ Tolerance: with the same seed and library versions the numbers should match exac
 | D9 | Sex gap uncertainty, threshold 0.30 | 95% recall interval (Wilson): women 44.4% to 85.8%, men 78.5% to 93.9% · Fisher's exact test, two-sided: recall p = 0.116, specificity p = 0.047 |
 | D10 | Weights with 95% bootstrap interval excluding zero (2000 resamples, seed 42) | `ca` 1.27 (0.73 to 2.02) · `sex` 0.83 (0.37 to 1.52) · `slope` 0.60 (0.06 to 1.23) · `thal` 0.54 (0.15 to 1.15) · `cp` 0.51 (0.11 to 1.13); all other intervals include zero (`chol` lower bound -0.00) |
 | D11 | Odds ratio per real unit · missed patient (row 44) | `sex` 5.8 · `ca` 4.5 · final model 7.7%, out-of-fold 3.5% |
+| D12 | Differences women minus men, shared scaling (2000 resamples within each sex, seed 42) | all 12 weight-difference intervals include zero · numeric sick-minus-healthy gaps: only `trestbps` excludes zero, 16.36 (3.74 to 28.58) |
+| D13 | Sick patients, women of 16 and men of 68 | `cp` = 4: 13 and 46 · `thal` = 3: 7 and 15 · `exang` = 1: 6 and 36 |
 
-## E. Robustness and per-sex results (recorded, not yet interpreted; add to section D after review)
+## E. Robustness and per-sex results (add to section D after review; E1 to E4 not yet interpreted, E5 and E6 interpreted in checklist section 7)
 
 Source: notebook run of 2026-11-28 (scikit-learn 1.9.1, XGBoost 3.4.1, SHAP 0.54.1, pandas 3.1.0, NumPy 2.5.4). These values do not come from the checklist.
 

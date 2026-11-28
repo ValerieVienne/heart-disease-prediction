@@ -69,6 +69,9 @@ Reason: with 183 patients it adds its own noise. Quote observed frequencies per 
 **D17 · No separate threshold per sex (for now)** · open
 Women: recall 68.8% (11 of 16 sick), men: 88.2% (60 of 68), at threshold 0.30. Gap not significant (p about 0.12). 16 sick women are too few to set a group threshold reliably. Revisit with more data. (Checklist 7; calculated in notebook section 8, TESTS D9)
 
+**D22 · Keep one shared model; no model per sex (for now)** · open
+No weight difference between women and men is established (all 12 intervals include zero), and the separate models show no clear AUC gain. This does not show that there is no difference: there are only 16 sick women. Individual weights of the women's model are not interpreted. Revisit with more data. (Checklist 7, TESTS D12)
+
 ## Wording rules
 
 **D18 · Report associations as tendencies, "suggests" for n = 5, never "shows"** · active
