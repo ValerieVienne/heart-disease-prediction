@@ -83,7 +83,18 @@ All of the following, whatever the values are.
 
 After this amendment is committed, and **before any test-set scoring**, run cross-validation on the 243 patients, apply the threshold rule and record here: the chosen threshold, recall with counts, specificity, ROC-AUC (mean of folds and pooled) and the share sick in each tier. Commit these before the final test. They are then the reference values.
 
-**243-patient values: not yet run.**
+**243-patient values** (run on 2026-11-28, after amendment commit `1f15115` and before any test-set scoring; notebook section 13):
+
+| Measure | Reference value |
+|---|---|
+| **Chosen threshold** | **0.30**: the 80% minimum was met at the first step, so no other threshold was tried |
+| Recall at 0.30 | 86.5% (96 of 111) |
+| Specificity at 0.30 | 72.0% (95 of 132) |
+| ROC-AUC | 0.876 (mean of 5 folds, std 0.039); 0.885 (pooled out-of-fold predictions) |
+| Share sick: low, medium, high tier | 9.8% (6 of 61), 18.4% (9 of 49), 72.2% (96 of 133) |
+| Mean predicted: low, medium, high tier | about 5%, 18%, 75% |
+
+**Final decision rules:** flag at 0.30 or higher; tiers cut at 0.10 and 0.30.
 
 The comparison is only approximate: cross-validation models are fitted on parts of the 243, not on all of them. Because the same predictions choose the threshold, their recall at the chosen threshold may be optimistic.
 

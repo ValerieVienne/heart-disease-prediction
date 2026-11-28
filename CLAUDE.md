@@ -51,6 +51,7 @@ The sections run in this order:
 5. **Thresholds and risk tiers.** Based on out-of-fold training probabilities (`proba_cv`). The tiers are low (≤0.10), medium (0.10–0.30) and high (>0.30).
 6. **Error analysis and explanation.** Sick patients rated low risk, performance by sex, coefficients and SHAP.
 7. **Robustness.** Permutation importance and missing-input tests on validation, then cross-validated comparisons with features dropped and with one-hot encoding. `logreg_onehot` is only compared with `logreg`; nothing later uses it.
+8. **Later additions.** Performance by age, then cross-validation on `X_rest` (training plus validation, 243) for the final model and its threshold rule (`FINAL_TEST_PLAN.md`).
 
 ## Conventions to preserve
 

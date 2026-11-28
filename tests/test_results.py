@@ -174,6 +174,20 @@ def test_d18_by_age(notebook):
     assert len(p_values) == 6 and min(p_values) == three(0.248)
 
 
+def test_d19_final_model_cross_validation(notebook):
+    marker = "# Cross-validation on the 243 training + validation patients"
+    ns, text = notebook.ns(marker), notebook.out(marker)
+    assert (len(ns["y_rest"]), int(ns["y_rest"].sum())) == (243, 111)
+    assert not set(ns["X_rest"].index) & set(ns["X_test"].index), "no test patients"
+    assert [line.split(":")[0] for line in text.splitlines() if line.startswith("tried ")] == ["tried 0.30"]
+    assert (ns["final_threshold"], ns["minimum_met"]) == (0.30, True)
+    assert (ns["caught_rest"], ns["cleared_rest"]) == (96, 95)
+    assert (ns["fold_aucs"].mean(), ns["fold_aucs"].std()) == (three(0.876), three(0.039))
+    assert "pooled out-of-fold 0.885" in text
+    assert ns["rest_table"]["patients"].tolist() == [61, 49, 133]
+    assert ns["rest_table"]["sick"].tolist() == [6, 9, 96]
+
+
 # E. Robustness and per-sex results
 
 def test_e1_permutation_importance(notebook):
