@@ -1,0 +1,35 @@
+# FEATURES.md: heart disease project
+
+Living list of what the project contains and what state each part is in.
+Update the status whenever a step changes. Details and reasoning: `ML Project Checklist learned on the heart disease project.md`. Choices: `DECISIONS.md`. Checks: `TESTS.md`.
+
+Status: `done` = code and interpretation written · `code only` = in the script, interpretation not yet written · `planned` = not started
+
+| # | Step | Status | Done when… | Checklist section |
+|---|------|--------|-----------|-------------------|
+| 1 | Frame the problem | done | Target, user, population, cost of errors, headline metric written down | 1 |
+| 2 | Load and explore data | done | UCI data (id=45) loads, 303 rows, target `disease = num > 0`, findings written | 2 |
+| 3 | Split the data | done | Stratified 183 train / 60 validation / 60 test, seed 42 | 3 |
+| 4 | Missing values | done | `ca` (4) and `thal` (2) imputed with most frequent value, inside the pipeline | 3 |
+| 5 | Baselines | done | Always-healthy dummy and logistic regression scored on validation | 5 |
+| 6 | Model comparison | done | 5 models compared by 5-fold CV ROC-AUC, simplest kept | 6 |
+| 7 | Thresholds and risk tiers | done | Out-of-fold threshold table, tiers low / medium / high | 6, 7 |
+| 8 | Calibration | done | Predicted vs observed share sick per tier | 7 |
+| 9 | Error analysis | done | The 5 sick patients in the low tier compared with reference groups | 7 |
+| 10 | Performance by sex | done (first pass) | Recall and specificity per group at threshold 0.30, with intervals | 7 |
+| 11 | Explainability (weights, SHAP) | code only | Weights, odds ratios and 3 SHAP plots saved; "do the top features make medical sense?" not yet written | 8 |
+| 12 | Per-sex feature analysis | code only | Group averages, per-group AUC with bootstrap, one model per sex; results not yet written | 7 (next hypothesis) |
+| 13 | Robustness | code only | Permutation importance, missing-input test, dropped features, one-hot logreg; results not yet written | 9 |
+| 14 | Final test-set evaluation | planned | Test set scored once, at the very end, with the chosen model and tiers | 3 |
+| 15 | Notebook version | planned | Script restructured into cells, every number identical to the script run | n/a |
+| 16 | Tests | planned | `TESTS.md` checks turned into runnable pytest checks | n/a |
+| 17 | App, model card, README | planned | Streamlit app, model card, README with limitations | 9 |
+
+## Ideas not yet decided
+- Compare recall by sex again with more data or a sex-aware model.
+- One-hot encoding of `cp`, `restecg`, `slope`, `thal` (code exists, result to be written down).
+- Age-band fairness check.
+
+## Rules for changing this file
+- Add a row for every new step. Do not delete rows; mark them `dropped` with a reason in `DECISIONS.md`.
+- A step is `done` only when the interpretation is written, not only the code.

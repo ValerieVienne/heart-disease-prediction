@@ -1,0 +1,80 @@
+# DECISIONS.md: heart disease project
+
+Why things are the way they are. Read this before changing preprocessing, metrics, split, seeds or thresholds.
+Add new decisions at the bottom with the next number. Never silently overwrite: if a decision changes, mark the old one `superseded by D#`.
+
+Format: **D# · title** · status · decision · reason · evidence (checklist section).
+
+## Problem and target
+
+**D1 · Target is coronary artery disease, 2 classes** · active
+`disease = num > 0` (0 = no disease, 1 = angiography showed significant narrowing).
+Reason: the original `num` has 5 levels (0 to 4); the use case is a yes/no triage decision. (Checklist 1)
+
+**D2 · Use case is clinic triage decision support, not self-diagnosis** · active
+Reason: `ca` and `thal` need clinical tests; the population is patients referred to cardiology clinics, so the model cannot be assumed to work for random people. (Checklist 1)
+
+**D3 · Headline metric is recall, always reported with specificity** · active
+Reason: a missed case (delayed treatment) is worse than a false alarm (a checkup). Accuracy treats both equally. Model comparison uses ROC-AUC (threshold-free). (Checklist 1, 4)
+
+## Data
+
+**D4 · `num` is never a feature** · active
+`X` drops both `num` and `disease`. The `X_leak` block adds it back on purpose to show leakage (about 100% score). (Checklist 3)
+
+**D5 · Missing values: impute with most frequent value, inside the pipeline** · active
+`ca` missing for 4 patients, `thal` for 2 (about 2%). Most frequent, not mean, because they are category-like codes. No "was missing" flag: the missingness looks like chance. Imputer is fitted on training data only. (Checklist 3)
+
+**D6 · Code columns are compared by counts, never by averages** · active
+`cp`, `restecg`, `slope`, `thal` are category codes. `sex`: 0 = women, 1 = men. (CLAUDE.md)
+
+## Split and reproducibility
+
+**D7 · Split 183 train / 60 validation / 60 test, stratified, `random_state=42`** · active
+Reason: 303 rows is small; a third (about 100) would make test scores swing by several points. (Checklist 3)
+
+**D8 · The test set stays unused until the final evaluation** · active
+`X_test`, `y_test` are only split off, summarised and imputed. No model, feature or threshold choice may use them. (Checklist 3)
+
+**D9 · Seed 42 everywhere, one shared `StratifiedKFold(5, shuffle=True, random_state=42)`** · active
+Reason: identical folds make models comparable and results repeatable. (Checklist 6)
+
+**D10 · Preprocessing lives inside a `Pipeline`** · active
+Reason: cross-validation then re-learns imputing and scaling inside every fold, so nothing leaks. (Checklist 5)
+
+## Modelling
+
+**D11 · Keep logistic regression** · active
+Five models compared, CV ROC-AUC: logreg 0.886, forest (cautious) 0.880, forest 0.875, XGBoost (cautious) 0.869, XGBoost 0.858. Spread 0.028, less than one standard deviation, so a tie; the simpler, more explainable model wins. (Checklist 6)
+
+**D12 · Use cautious settings for flexible models** · active
+Forest and XGBoost: shallow trees, `min_samples_leaf` 3, learning rate 0.05. No large hyperparameter search with 183 training rows. (Checklist 6)
+
+## Threshold and risk tiers
+
+**D13 · Threshold chosen on out-of-fold training predictions, not on validation** · active
+Reason: 84 sick patients give a steadier estimate than 27. On validation, 0.30 looked like 96.3% recall; out-of-fold it is 84.5%. (Checklist 5, 6)
+
+**D14 · Original 95% recall target revised; report the trade-off and use risk tiers** · active, supersedes the single-threshold plan
+Reaching 95% recall needs threshold 0.10 to 0.05, which flags 77 to 86% of all patients. Tiers: low below 0.10, medium 0.10 to 0.30, high above 0.30. The README must state that the target was revised and why. (Checklist 6)
+
+**D15 · Low and medium tiers are not statistically distinguishable** · active
+Low 5 of 42 sick (11.9%), medium 8 of 41 (19.5%). The supported split is high (71%) versus below 0.30 (about 16%). Keep three tiers for communication but do not over-interpret the 0.10 line. (Checklist 7)
+
+**D16 · No recalibration step** · active
+Reason: with 183 patients it adds its own noise. Quote observed frequencies per tier instead of raw probabilities for low-risk patients. The low tier is underestimated (predicted 4.3%, observed 11.9%). (Checklist 7)
+
+## Fairness
+
+**D17 · No separate threshold per sex (for now)** · open
+Women: recall 68.8% (11 of 16 sick), men: 88.2% (60 of 68), at threshold 0.30. Gap not significant (p about 0.12). 16 sick women are too few to set a group threshold reliably. Revisit with more data. (Checklist 7)
+
+## Wording rules
+
+**D18 · Report associations as tendencies, "suggests" for n = 5, never "shows"** · active
+**D19 · "Low risk" never means "healthy"** · active
+Even in the lowest tier about 1 patient in 8 was sick.
+
+## Open questions
+- One-hot encoding of code columns: code exists, result not yet written down.
+- Final test-set number and chosen model/tier definition: pending.
