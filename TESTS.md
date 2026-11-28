@@ -55,6 +55,7 @@ Tolerance: with the same seed and library versions the numbers should match exac
 | D15 | Retrained models, out-of-fold, threshold 0.30 (pooled AUC, recall, specificity) | all 13: 0.868, 84.5%, 70.7% · without `ca`, `thal`: 0.819, 79.8%, 61.6% · also without stress test: 0.797, 89.3%, 47.5% |
 | D16 | AUC difference to the plain model, 5 folds repeated 20 times (seed 42) | one-hot +0.009 (std 0.017; 73 better, 3 equal, 24 worse) · without `ca`, `thal` -0.048 (std 0.039; 12, 1, 87) |
 | D17 | Validation AUC change with one input missing, 95% bootstrap interval (2000 resamples, seed 42) | `cp` -0.064 to -0.001 · `thal` -0.062 to +0.001 · `ca` -0.074 to +0.043 · `chol` -0.006 to +0.038 |
+| D18 | By age, out-of-fold, threshold 0.30 (recall, specificity, AUC) | under 50: 12/15, 28/36, 0.861 · 50 to 59: 30/36, 27/39, 0.863 · 60 and over: 29/33, 15/24, 0.859 · all pairwise Fisher p ≥ 0.248 |
 
 ## E. Robustness and per-sex results (add to section D after review; E1 to E4 interpreted in checklist section 9, E5 and E6 in section 7)
 

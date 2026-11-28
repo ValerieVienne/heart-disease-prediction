@@ -72,6 +72,9 @@ Women: recall 68.8% (11 of 16 sick), men: 88.2% (60 of 68), at threshold 0.30. G
 **D22 · Keep one shared model; no model per sex (for now)** · open
 No weight difference between women and men is established (all 12 intervals include zero), and the separate models show no clear AUC gain. This does not show that there is no difference: there are only 16 sick women. Individual weights of the women's model are not interpreted. Revisit with more data. (Checklist 7, TESTS D12)
 
+**D25 · No age-specific threshold (for now)** · open
+At threshold 0.30, recall is 80.0%, 83.3% and 87.9% and specificity 77.8%, 69.2% and 62.5% for under 50, 50 to 59 and 60 and over. No difference is established, which does not show equal performance. Report results by age with intervals and revisit with more data. (Checklist 7, TESTS D18)
+
 ## Wording rules
 
 **D18 · Report associations as tendencies, "suggests" for n = 5, never "shows"** · active
