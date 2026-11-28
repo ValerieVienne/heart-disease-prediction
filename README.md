@@ -20,11 +20,38 @@ If you are worried about your health, talk to a medical professional.
 | Part | State |
 |---|---|
 | Analysis on training and validation data | Done, in [the notebook](heart_disease_data_exploration.ipynb) |
-| Final test-set evaluation | **Not done yet.** The test set has not been used to score any model |
+| Final test-set evaluation | Done once, following a [plan](FINAL_TEST_PLAN.md) committed beforehand |
 | Automated tests | Done: pytest checks of data, split, leakage safeguards and recorded results ([TESTS.md](TESTS.md)). No CI yet |
 | App and model card | Planned. **There is no app yet** |
 
-All results below are preliminary. None of them is a final test-set result.
+## Final test result
+
+The final model (logistic regression fitted on the 243 training and validation patients) was tested at threshold 0.30. **56 of the 60 test patients were scored** (28 with and 28 without disease). The other 4 got no score because `ca` or `thal` was missing.
+
+| Measure | Test result | 95% interval | Cross-validation before the test |
+|---|---|---|---|
+| Recall | 100% (28 of 28) | 87.9% to 100% | 86.5% |
+| Specificity | 60.7% (17 of 28) | 42.4% to 76.4% | 72.0% |
+| ROC-AUC | 0.944 | 0.871 to 0.994 | 0.876 (mean of folds), 0.885 (pooled) |
+
+| Tier | Patients | With disease |
+|---|---|---|
+| Low (up to 0.10) | 9 | 0 |
+| Medium (0.10 to 0.30) | 8 | 0 |
+| High (above 0.30) | 39 | 28 (71.8%) |
+
+**How to read it:**
+
+- **This does not mean the model misses nobody.** It missed none of these 28 sick patients; the interval goes down to 87.9%, and cross-validation missed 15 of 111.
+- Recall was **higher than in cross-validation**, which lies below the test interval. The test cannot say why.
+- Specificity, AUC and the tier shares are compatible with cross-validation. That does not show they are equal or good enough.
+- **11 of 28 healthy patients were flagged** (39%).
+- With 9 and 8 patients, empty low and medium tiers do not show zero risk.
+- There was no pass or fail line.
+
+**Important context:** this is a small internal test, not external or clinical validation. The test set was not completely unseen, because the initial exploration used all 303 patients and showed the diagnosis of those with missing values. The plan was [amended before any test scoring](FINAL_TEST_PLAN.md#10-deviations-and-amendments). Nothing was changed because of the result.
+
+**All other results below come from development** (training and validation data), mostly from the 183-patient development model. They are not test results.
 
 ## The question
 
@@ -46,7 +73,7 @@ Citation: Janosi, A., Steinbrunn, W., Pfisterer, M., & Detrano, R. (1989). *Hear
 UCI data (303 patients)
       │
       ▼
-stratified split ──► test set (60): kept for the final evaluation
+stratified split ──► test set (60): used once, for the final evaluation
       │
       ├──► validation set (60): baselines and robustness checks
       ▼
@@ -122,21 +149,21 @@ When `ca` and `thal` were removed for every patient and filled in automatically,
 
 **Why A:** the intended use already assumes that clinical test results are available, and a second model would have to be validated on the same small dataset.
 
-**When to revisit:** if the tool should help decide *who gets these tests*, it must work without them. That is a different use case, which would need a new problem definition, only inputs available at that stage, and its own validation. If the current test set has been used by then, an independent final test of a new model would need new data.
+**When to revisit:** if the tool should help decide *who gets these tests*, it must work without them. That is a different use case, which would need a new problem definition, only inputs available at that stage, and its own validation. The current test set has been used, so an independent final test of a new model would need new data.
 
 This rule is a design decision. It is **not implemented in code yet**: the notebook pipeline still fills missing values automatically. It covers `ca` and `thal` only; handling of other missing inputs is not decided.
 
 **Rule for the final test (fixed before any test-set scoring):** only test patients with both `ca` and `thal` are scored, and the number who get no score is reported. The final results will therefore describe only patients with both values. Training and cross-validation results include filled-in gaps.
 
-The model, measures and rules for reading the result are set out in [FINAL_TEST_PLAN.md](FINAL_TEST_PLAN.md). In short, the final model will be fitted on the 243 training and validation patients. The threshold stays at 0.30 if cross-validated recall on those patients is at least 80% (a project choice, not a medical target); otherwise a fixed rule may lower it to 0.25 or 0.20. That cross-validation gave a recall of 86.5% (96 of 111) and a specificity of 72.0% (95 of 132) at 0.30, so **the threshold stays at 0.30**. These are cross-validation results, not test results, and may be optimistic. The other results in this README describe the 183-patient development model.
+The model, measures and rules for reading the result are set out in [FINAL_TEST_PLAN.md](FINAL_TEST_PLAN.md). The threshold rule kept 0.30 if cross-validated recall on the 243 patients was at least 80% (a project choice, not a medical target); it was 86.5% (96 of 111), with specificity 72.0% (95 of 132).
 
 ## Limitations
 
-- **The test set is not completely unseen:** the initial data exploration used all 303 patients, including those later assigned to the test set, and showed the diagnosis of the patients with missing `ca` or `thal`. No model has been scored on the test set.
+- **The test set was not completely unseen:** the initial data exploration used all 303 patients and showed the diagnosis of the patients with missing `ca` or `thal`.
 - **Small dataset:** 303 patients from the Cleveland subset, with few women. Many subgroup results have wide uncertainty.
 - **Referred patients:** disease rates and some patterns reflect who was sent for testing.
 - **Old data:** the dataset dates from 1989.
-- **No external validation** and no final test-set result yet.
+- **No external validation.** The final test is small and internal, and the test set is now used: later changes need new data for an independent estimate.
 - **No clinical review** of the interpretations or decisions.
 - **Repeated exploration:** many comparisons were made, so isolated findings could be due to chance.
 

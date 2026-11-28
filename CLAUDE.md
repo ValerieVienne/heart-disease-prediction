@@ -35,7 +35,7 @@ Python 3.12, with the virtual environment in `.venv/`. Commands are for PowerShe
 - When run from the project root, the notebook overwrites the tracked files `shap_bar.png`, `shap_beeswarm.png` and `shap_missed_patient.png`.
 - Outputs are saved in the notebook. After changing code, rerun it from top to bottom so the saved outputs match the code.
 - Tests execute the notebook's code cells in order (`tests/conftest.py`) with the cached data in `tests/data/`, and find cells by a text marker that must match exactly one cell. The saved outputs are not tested.
-- `test_b5_...` allows only known lines mentioning the test set. Change it only deliberately, as for the final evaluation (`DECISIONS.md` D27).
+- `test_b5_...` allows only known lines mentioning the test set. Do not add lines to it without the user's explicit decision.
 - There is no lint configuration or CI. `requirements.txt` also lists packages that nothing uses yet (Streamlit, joblib, python-dotenv, seaborn).
 
 ## Architecture
@@ -57,6 +57,6 @@ The sections run in this order:
 
 - **Leakage:** `num` encodes the answer and must stay out of the features (`X` drops both `num` and `disease`). The `X_leak` block adds it back on purpose to show the effect of leakage.
 - **Preprocessing:** keep imputation, scaling and encoding inside an sklearn `Pipeline`, so that they are fitted only on training data or the training folds. The earlier standalone `imputer` block is exploratory.
-- **Test set:** `X_test` and `y_test` have not been used to score any model. They are only split off, summarised (size, disease share, missing values) and imputed. Do not use them for model, feature or threshold choices.
+- **Test set:** it has been used for the final evaluation (notebook section 14, `FINAL_TEST_PLAN.md`). Do not use it for any model, feature or threshold choice, and do not present it as an independent test of anything changed later. Notebook and test reruns only reproduce the fixed calculation.
 - **Data coding:** `sex` is 0 for women and 1 for men. `cp`, `restecg`, `slope` and `thal` are category codes, so compare their counts or shares, not their averages. The missing values to handle are in `ca` and `thal`.
 - **Hardcoded results:** labels and comments contain counts from the current split and model, such as 183 training patients, 84 sick, 99 healthy and 5 sick patients in the low tier. This includes the `/84` and `/99` in f-strings. Update them if the split, model or tier cutoffs change.

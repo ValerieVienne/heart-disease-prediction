@@ -188,6 +188,27 @@ def test_d19_final_model_cross_validation(notebook):
     assert ns["rest_table"]["sick"].tolist() == [6, 9, 96]
 
 
+def test_d20_evaluation_code_dry_run(notebook):
+    text = notebook.out("# Evaluation code for the final test")
+    assert "DRY RUN PASSED: recall 26 of 27 and ROC-AUC 0.917 reproduced" in text
+    assert "patients: 60 scored: 59 no score: 1" in text
+
+
+def test_d21_final_test_reproduces(notebook):
+    """A reproducibility check of the fixed final calculation, not a new evaluation."""
+    marker_text = "# FINAL TEST (FINAL_TEST_PLAN.md"
+    ns, text = notebook.ns(marker_text), notebook.out(marker_text)
+    assert len(ns["final_model"].named_steps["model"].coef_[0]) == 13
+    assert ns["final_model"].named_steps["scale"].n_samples_seen_ == 243
+    assert "test patients: 60 scored: 56 no score (missing ca or thal): 4" in text
+    result = ns["final_results"]
+    assert [result[k] for k in ["n", "tp", "fn", "tn", "fp"]] == [56, 28, 0, 17, 11]
+    assert [result[k] for k in ["auc", "auc_low", "auc_high"]] == [three(0.944), three(0.871), three(0.994)]
+    assert result["tiers"] == {"low": (9, 0), "medium": (8, 0), "high": (39, 28)}
+    assert "recall: 28/28 = 100.0% (95% interval 87.9% to 100.0%)" in text
+    assert "specificity: 17/28 = 60.7% (95% interval 42.4% to 76.4%)" in text
+
+
 # E. Robustness and per-sex results
 
 def test_e1_permutation_importance(notebook):
