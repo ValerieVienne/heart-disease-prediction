@@ -23,11 +23,11 @@ If you are worried about your health, talk to a medical professional.
 | Final test-set evaluation | Done once, following a [plan](FINAL_TEST_PLAN.md) committed beforehand |
 | Automated tests | Done: pytest checks of data, split, leakage safeguards and recorded results ([TESTS.md](TESTS.md)). No CI yet |
 | Model card | [MODEL_CARD.md](MODEL_CARD.md) |
-| App | A local Streamlit demo (see below). Not published online |
+| App | Full app for your own computer, and an examples-only public demo that is **not published yet** (see below) |
 
 ## App preview
 
-A local Streamlit demo ([how to run it](#run-the-app)). It is **not published online** and **not for medical use**. The profile shown is made up.
+The full app running on one computer ([how to run it](#run-the-app)). It is **not for medical use**. The profile shown is made up.
 
 ![The app with a made-up example: a medical disclaimer, the 13 inputs, an estimate of 89.4% in the high tier, and the three tiers on a scale](docs/images/app-result.png)
 
@@ -218,11 +218,31 @@ Run the cells from top to bottom. Running from the project folder overwrites the
 
 ## Run the app
 
+There are two versions. Both are **portfolio demonstrations, not for medical use**.
+
+| | Full app (your computer) | Public demo (not published yet) |
+|---|---|---|
+| Entry file | `app.py` | `demo/streamlit_app.py` |
+| Inputs | Type your own made-up values, or load an example | **Made-up examples only.** Inputs can be switched off to see the no-score rule |
+| Model | Fitted when the app starts, on the 243 training and validation patients | Saved averages and weights; **loads no patient records** |
+
+**Why can't visitors of the public demo enter their own values?** It is meant for Streamlit Community Cloud, whose [terms of use](https://streamlit.io/terms-of-use) do not allow shared apps to process health information. So the demo has no fields for health data. This is a precaution, not a legal assessment.
+
+**To try other combinations, run the full app on your own computer** (after the setup in [Run it locally](#run-it-locally)):
+
 ```powershell
-streamlit run app.py
+streamlit run app.py --server.address localhost
 ```
 
-A browser tab opens on your computer. The app is a **portfolio demonstration, not for medical use**. It has four parts: try the model (with made-up examples and a chart of what moved each estimate), how it works, how good it is, and limits and fairness. It shows no score unless all 13 inputs are valid, and warns when a number is outside the range seen in training. It does not save what you enter. It fits the final model on the 243 training and validation patients when it starts, and never scores the test patients.
+The `--server.address localhost` part matters: it makes the app reachable only from your computer. **Without it, the app shows the examples only.** The full app does not save what you enter, and Streamlit's usage statistics are switched off. Please use made-up values.
+
+Both versions have four parts: try the model or an example (with a chart of what moved each estimate), how it works, how good it is, and limits and fairness. No score is shown unless all 13 inputs are valid. Neither version scores the test patients.
+
+To preview the public demo:
+
+```powershell
+streamlit run demo/streamlit_app.py
+```
 
 ## Run the tests
 
@@ -245,8 +265,12 @@ The tests run the notebook's code offline on a cached copy of the dataset (about
 | [TESTS.md](TESTS.md) | Values that must not change silently |
 | [tests/](tests/) | Pytest checks and the cached dataset (CC BY 4.0) |
 | [docs/images/](docs/images/) | App screenshots used in this README |
-| [app.py](app.py) | The Streamlit app's screens |
-| [heart_model.py](heart_model.py) | The final model and the app's input and decision rules |
+| [app.py](app.py) | The full app, for your own computer |
+| [demo/](demo/) | The examples-only public demo, its saved model settings and package versions |
+| [app_ui.py](app_ui.py) | The screens both versions share |
+| [heart_rules.py](heart_rules.py) | Input and decision rules and the model's arithmetic |
+| [heart_model.py](heart_model.py) | Fits the final model for the full app |
+| [export_demo_model.py](export_demo_model.py) | Saves the model settings for the public demo |
 | [app_charts.py](app_charts.py), [app_results.py](app_results.py) | The app's charts and the recorded results it shows |
 
 ## What real-world use would require

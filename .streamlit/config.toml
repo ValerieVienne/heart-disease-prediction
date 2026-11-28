@@ -6,6 +6,5 @@ primaryColor = "#2a78d6"
 [browser]
 gatherUsageStats = false
 
-[server]
-# Only reachable from this computer.
-address = "localhost"
+# No server address is set here, so that the public demo can be hosted. For the full local app,
+# start it with --server.address localhost (see app.py).
