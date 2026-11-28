@@ -103,7 +103,7 @@ Over 100 repeated folds, one-hot changes AUC by +0.009 (standard deviation 0.017
 ## Missing inputs and project framing
 
 **D26 · No score when `ca` or `thal` is missing (option A)** · active (for now), supersedes D23
-The planned app shows no risk score and names the missing result. It never fills these two silently at prediction time. A reduced model (option B) is not used: it needs its own threshold, tiers, calibration, error and subgroup checks and final test on the same small data. Revisit if the tool should help decide who gets these tests; that changes the use case (D1 to D3, especially D2). D5 still applies to gaps in the training data. Not implemented yet; other missing inputs are not decided. (Checklist 9, TESTS D14)
+The planned app shows no risk score and names the missing result. It never fills these two silently at prediction time. A reduced model (option B) is not used: it needs its own threshold, tiers, calibration, error and subgroup checks and final test on the same small data. Revisit if the tool should help decide who gets these tests; that changes the use case (D1 to D3, especially D2). D5 still applies to gaps in the training data. Implemented in the app (D35), which also covers the other inputs. (Checklist 9, TESTS D14)
 
 **D27 · Final test: how to treat patients with a missing `ca` or `thal`** · active (confirmed by the author 2026-11-28, before any test-set scoring)
 In line with D26: score only test patients with both results, and report how many get no score. The final results then describe only patients with both results. Document that training and cross-validation results include filled-in gaps.
@@ -134,5 +134,16 @@ On 243-patient out-of-fold predictions, keep 0.30 if at least 89 of 111 sick pat
 **D34 · The final test result is reported as it is; no change follows from it** · active
 Run once on 2026-11-28 following the plan, without deviations: 56 of 60 scored; recall 28 of 28 (95% 87.9% to 100%), specificity 17 of 28 (42.4% to 76.4%), ROC-AUC 0.944 (0.871 to 0.994). Development recall (86.5%) is below the test interval; the other development values are inside their intervals. D8 is fulfilled: the test set has now been used, and later changes need new data for an independent estimate. (`FINAL_TEST_PLAN.md`, notebook section 14, TESTS D21)
 
+## App
+
+**D35 · The app shows no score if any of the 13 inputs is missing or invalid** · active (chosen by the author 2026-11-28, option A)
+Extends D26 to all inputs. One clear rule, and nothing is filled in silently. Filling other inputs was not checked well enough to rely on it.
+
+**D36 · Number limits and training-range warning** · active (approved by the author after reviewing the app, 2026-11-28)
+Number fields reject values outside wide typing limits (not medical limits). A number outside the range seen among the 243 training patients still gets an estimate, with a warning that it is unreliable.
+
+**D37 · The app refits the final model and shows recorded results** · active
+`heart_model.py` repeats the split, drops the test patients and fits the same pipeline on 243 patients; a test checks that it equals the notebook's final model. Result numbers are copied into `app_results.py` and tested against the notebook, so opening the app never scores the test set. No saved model file. This is a second copy of a few lines of model code, kept in step by that test (compare D29).
+
 ## Open questions
-- What the app does when other inputs are missing.
+- Whether to publish the app online, and how.

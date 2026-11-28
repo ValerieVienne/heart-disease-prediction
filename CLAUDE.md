@@ -24,6 +24,9 @@ Python 3.12, with the virtual environment in `.venv/`. Commands are for PowerShe
 # Run the whole notebook from top to bottom and save its outputs
 .\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace heart_disease_data_exploration.ipynb
 
+# Run the app locally
+.\.venv\Scripts\python.exe -m streamlit run app.py
+
 # Run all tests (offline, about 2 minutes)
 .\.venv\Scripts\python.exe -m pytest
 
@@ -36,7 +39,7 @@ Python 3.12, with the virtual environment in `.venv/`. Commands are for PowerShe
 - Outputs are saved in the notebook. After changing code, rerun it from top to bottom so the saved outputs match the code.
 - Tests execute the notebook's code cells in order (`tests/conftest.py`) with the cached data in `tests/data/`, and find cells by a text marker that must match exactly one cell. The saved outputs are not tested.
 - `test_b5_...` allows only known lines mentioning the test set. Do not add lines to it without the user's explicit decision.
-- There is no lint configuration or CI. `requirements.txt` also lists packages that nothing uses yet (Streamlit, joblib, python-dotenv, seaborn).
+- There is no lint configuration or CI. `requirements.txt` also lists packages that nothing uses yet (joblib, python-dotenv, seaborn).
 
 ## Architecture
 
@@ -52,6 +55,10 @@ The sections run in this order:
 6. **Error analysis and explanation.** Sick patients rated low risk, performance by sex, coefficients and SHAP.
 7. **Robustness.** Permutation importance and missing-input tests on validation, then cross-validated comparisons with features dropped and with one-hot encoding. `logreg_onehot` is only compared with `logreg`; nothing later uses it.
 8. **Later additions.** Performance by age, then cross-validation on `X_rest` (training plus validation, 243) for the final model and its threshold rule (`FINAL_TEST_PLAN.md`).
+
+### App
+
+`app.py` holds only the screens. Input rules, tiers and the model are in `heart_model.py`, charts in `app_charts.py`, and copied result numbers in `app_results.py`. When the notebook's results or final model change, update these; `tests/test_app.py` compares them with the notebook. Keep the disclaimer visible, give no score unless all 13 inputs are valid (D35), and never score or load the test patients in app code (D37). Tests of the screens use Streamlit's `AppTest`; they do not check chart layout, so look at the app after changing a chart.
 
 ## Conventions to preserve
 

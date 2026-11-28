@@ -23,7 +23,7 @@ Status: `done` = code and interpretation written · `code only` = in the noteboo
 | 14 | Final test-set evaluation | done | Test set scored once, at the very end, with the chosen model and tiers, following `FINAL_TEST_PLAN.md`; interpretation written; no deviations | 3 |
 | 15 | Notebook version | done | Script restructured into cells, every number identical to the script run | n/a |
 | 16 | Tests | done | `TESTS.md` checks turned into runnable pytest checks (offline; CI not set up) | n/a |
-| 17 | App, model card, README | planned | Streamlit app, model card, README with limitations (README updated with the final test result; model card written in `MODEL_CARD.md`; app not started) | 9 |
+| 17 | App, model card, README | done | Streamlit app (local only, not published), model card, README with limitations | 9 |
 | 18 | Performance by age group | done | Recall, specificity and AUC with intervals for 3 age groups at threshold 0.30; interpretation written | 7 |
 | 19 | Final-model cross-validation and threshold rule | done | Cross-validation on 243 patients, rule D33 applied (0.30 kept), reference values recorded before test scoring | 6, 7 |
 
