@@ -58,7 +58,7 @@ The sections run in this order:
 
 ### App
 
-`app.py` holds only the screens. Input rules, tiers and the model are in `heart_model.py`, charts in `app_charts.py`, and copied result numbers in `app_results.py`. When the notebook's results or final model change, update these; `tests/test_app.py` compares them with the notebook. Keep the disclaimer visible, give no score unless all 13 inputs are valid (D35), and never score or load the test patients in app code (D37). Tests of the screens use Streamlit's `AppTest`; they do not check chart layout, so look at the app after changing a chart.
+`app.py` holds only the screens. Input rules, tiers and the model are in `heart_model.py`, charts in `app_charts.py`, and copied result numbers in `app_results.py`. When the notebook's results or final model change, update these; `tests/test_app.py` compares them with the notebook. Keep the disclaimer visible, give no score unless all 13 inputs are valid (D35), and never score or load the test patients in app code (D37). Tests of the screens use Streamlit's `AppTest`; they do not check chart layout, so look at the app after changing a chart. The README shows screenshots from `docs/images/`; they are taken by hand or by a throwaway script, so retake them when the screens or numbers change, keeping warnings visible and using only made-up inputs.
 
 ## Conventions to preserve
 
