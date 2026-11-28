@@ -47,11 +47,18 @@ Tolerance: with the same seed and library versions the numbers should match exac
 | D7 | Tier calibration (mean predicted vs share sick) | low 4.3% vs 11.9% · medium 17.5% vs 19.5% · high 74.1% vs 71.0% |
 | D8 | By sex, threshold 0.30 | women 63 patients, 16 sick, recall 68.8%, specificity 80.9% · men 120 patients, 68 sick, recall 88.2%, specificity 61.5% |
 
-## E. Results not yet written down (fill in, then add to section D)
-- Permutation importance and missing-input AUC changes.
-- CV AUC for "without ca and thal" and "without ca, thal and the stress test".
-- Plain versus one-hot logistic regression (CV AUC).
-- Own-model AUC per sex.
+## E. Robustness and per-sex results (recorded, not yet interpreted; add to section D after review)
+
+Source: notebook run of 2026-11-28 (scikit-learn 1.9.1, XGBoost 3.4.1, SHAP 0.54.1, pandas 3.1.0, NumPy 2.5.4). These values do not come from the checklist.
+
+| ID | Check | Expected |
+|----|-------|----------|
+| E1 | Permutation importance, validation, mean AUC drop (50 repeats, seed 42) | `ca` 0.097 · `cp` 0.035 · `thal` 0.034 · `sex` 0.031 · `exang` 0.011 · `thalach` 0.008 · `slope` 0.008 · `fbs` 0.006 · `trestbps` 0.004 · `restecg` 0.004 · `age` 0.004 · `oldpeak` -0.000 · `chol` -0.011 |
+| E2 | One input missing, validation, AUC change from 0.917 | `cp` -0.029 · `thal` -0.026 · `ca` -0.016 · `exang` -0.013 · `sex` -0.012 · `thalach` -0.010 · `restecg` -0.004 · `age` -0.003 · `fbs` -0.003 · `trestbps` -0.002 · `oldpeak` +0.002 · `slope` +0.004 · `chol` +0.013 |
+| E3 | Dropped features, CV ROC-AUC (mean ± std) | all 13: 0.886 ± 0.036 · without `ca`, `thal`: 0.820 ± 0.030 · without `ca`, `thal`, `thalach`, `exang`, `oldpeak`, `slope`: 0.796 ± 0.041 |
+| E4 | Plain vs one-hot logistic regression, CV ROC-AUC | plain 0.886 ± 0.036 · one-hot 0.896 ± 0.034 · per fold, one-hot minus plain: +0.021, +0.012, +0.006, -0.016, +0.028 |
+| E5 | AUC per sex, out-of-fold predictions of the shared model (95% bootstrap interval) | women 0.848 (0.719 to 0.948), 63 patients, 16 sick · men 0.848 (0.775 to 0.915), 120 patients, 68 sick |
+| E6 | One model per sex without the `sex` column, 4-fold CV ROC-AUC | women 0.839 ± 0.047 · men 0.837 ± 0.087 |
 
 ## F. Hardcoded numbers in the notebook
 The notebook code and interpretation cells contain counts such as `/84`, `/99`, "183 training patients" and "5 sick patients in the low tier". If the split, model or tier cutoffs change, update these and the expected values above in the same commit.
