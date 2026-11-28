@@ -25,6 +25,39 @@ If you are worried about your health, talk to a medical professional.
 | Model card | [MODEL_CARD.md](MODEL_CARD.md) |
 | App | A local Streamlit demo (see below). Not published online |
 
+## App preview
+
+A local Streamlit demo ([how to run it](#run-the-app)). It is **not published online** and **not for medical use**. The profile shown is made up.
+
+![The app with a made-up example: a medical disclaimer, the 13 inputs, an estimate of 89.4% in the high tier, and the three tiers on a scale](docs/images/app-result.png)
+
+<details>
+<summary><b>What moved the estimate</b></summary>
+
+The chart describes how the model calculated this made-up example. It does not show causes of disease, and several bars have uncertain directions.
+
+![Bar chart of how each input raised or lowered the model score, with notes on how to read it](docs/images/app-explanation.png)
+
+</details>
+
+<details>
+<summary><b>Why there is no score when information is missing</b></summary>
+
+From the earlier 183-patient development model.
+
+![Bar chart: recall falls from 84.5% to 58.3% when both ca and thal are filled in automatically](docs/images/app-missing-inputs.png)
+
+</details>
+
+<details>
+<summary><b>How the app shows the final test</b></summary>
+
+A small internal test on 56 patients, not external or clinical validation. The test set was not completely unseen.
+
+![Final test: 28 of 28 patients with disease flagged and 11 of 28 false alarms, with a warning and 95% intervals](docs/images/app-final-test.png)
+
+</details>
+
 ## Final test result
 
 The final model (logistic regression fitted on the 243 training and validation patients) was tested at threshold 0.30. **56 of the 60 test patients were scored** (28 with and 28 without disease). The other 4 got no score because `ca` or `thal` was missing.
@@ -211,6 +244,7 @@ The tests run the notebook's code offline on a cached copy of the dataset (about
 | [MODEL_CARD.md](MODEL_CARD.md) | Intended use, performance and limitations of the model |
 | [TESTS.md](TESTS.md) | Values that must not change silently |
 | [tests/](tests/) | Pytest checks and the cached dataset (CC BY 4.0) |
+| [docs/images/](docs/images/) | App screenshots used in this README |
 | [app.py](app.py) | The Streamlit app's screens |
 | [heart_model.py](heart_model.py) | The final model and the app's input and decision rules |
 | [app_charts.py](app_charts.py), [app_results.py](app_results.py) | The app's charts and the recorded results it shows |
