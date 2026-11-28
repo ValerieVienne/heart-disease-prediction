@@ -448,6 +448,22 @@ for code, label in [(0, "women"), (1, "men")]:
 
 README wording: we compared features and model weights for women and men. With only 16 sick women in the training data, we found no reliable difference in the weights, and we could not rule one out. Some descriptive patterns, such as higher resting blood pressure in sick women, are leads to test on more data.
 
+### Performance by subgroup (age)
+
+- [ ] **Fix the groups and write the prediction before looking at performance.** Cut-offs chosen after seeing results can create or hide a gap.
+
+**Heart project results** (out-of-fold, 183 training patients, threshold 0.30). Prediction: the youngest group has the lowest recall and the highest specificity.
+
+| Age | Patients / sick | Recall (95% interval) | Specificity (95% interval) | AUC | Flagged / share sick / mean predicted |
+| --- | --- | --- | --- | --- | --- |
+| Under 50 | 51 / 15 | 80.0% (55% to 93%) | 77.8% (62% to 88%) | 0.861 | 39.2% / 29.4% / 28.8% |
+| 50 to 59 | 75 / 36 | 83.3% (68% to 92%) | 69.2% (54% to 81%) | 0.863 | 56.0% / 48.0% / 47.6% |
+| 60 and over | 57 / 33 | 87.9% (73% to 95%) | 62.5% (43% to 79%) | 0.859 | 66.7% / 57.9% / 57.5% |
+
+**Interpretation.** The point estimates follow the prediction, but no difference is established: the intervals overlap widely and all pairwise Fisher tests give p = 0.248 or higher. This does not show equal performance, since the youngest group has only 15 sick patients. Ranking is similar, and average predictions match the share sick in each group. Calibration within tiers per age group, other cut-offs and age combined with sex were not checked. No age-specific threshold.
+
+README wording: we compared three age groups. Cross-validated recall at 0.30 ranged from 80% (under 50) to 88% (60 and over) and specificity from 78% to 63%. The groups are small and the differences are not established.
+
 ### Own-it answers (Milestone 5)
 
 - **What does calibrated mean?** Predicted probabilities match observed frequencies: among patients given about 30%, about 30% are sick.
@@ -540,4 +556,4 @@ Each item gets its questions, answers and interpretations from the heart project
 - [ ] **7. Calibration:** done, see section 7 above.
 - [ ] **8. Explainability:** done, see section 8 above.
 - [ ] **9. Robustness:** done, see section 9 above.
-- [ ] **10. Fairness and delivery:** performance by age group (performance by sex is in section 7), then the app, the model card and the README.
+- [ ] **10. Delivery:** the app, the model card and the README (performance by sex and age group is in section 7).

@@ -24,12 +24,13 @@ Status: `done` = code and interpretation written · `code only` = in the noteboo
 | 15 | Notebook version | done | Script restructured into cells, every number identical to the script run | n/a |
 | 16 | Tests | planned | `TESTS.md` checks turned into runnable pytest checks | n/a |
 | 17 | App, model card, README | planned | Streamlit app, model card, README with limitations | 9 |
+| 18 | Performance by age group | done | Recall, specificity and AUC with intervals for 3 age groups at threshold 0.30; interpretation written | 7 |
 
 ## Ideas not yet decided
 - Compare recall by sex again with more data or a sex-aware model.
 - One-hot encoding of `cp`, `restecg`, `slope`, `thal`: small gain, plain model kept for now (D24); may be revisited before the final test.
 - Handling of missing `ca` or `thal` in the app: separate reduced model or no score (D23).
-- Age-band fairness check.
+- Age-band fairness check: done as step 18.
 
 ## Rules for changing this file
 - Add a row for every new step. Do not delete rows; mark them `dropped` with a reason in `DECISIONS.md`.
