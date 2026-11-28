@@ -1,0 +1,186 @@
+# 📊 Heart Disease Risk Model: an interpretable triage case study
+
+A data science study that predicts coronary artery disease from 13 patient measurements, using logistic regression. It focuses on the questions behind the score: which errors matter, how far the results can be trusted, and where the model fails.
+
+> **Portfolio project** by [Valerie Vienne](https://github.com/ValerieVienne), demonstrating model evaluation, risk thresholds, explainability, subgroup analysis and robustness testing.
+
+## ⚠️ Important disclaimer
+
+**This is a portfolio data science project. It is not a medical device or a clinical tool. Do not use it for diagnosis, treatment or any decision about a person's health.**
+
+- The interpretations are based on this dataset only and were developed with the help of AI (Claude, by Anthropic).
+- **No doctor or other medical professional has validated them.** This includes the judgements about what "makes medical sense".
+- Before any real-life application or product, qualified medical professionals would have to validate and refine the problem definition, inputs, thresholds, risk tiers and interpretations.
+- That alone would not be enough. A real product would also need validation on new patient data and the legal and regulatory approvals that apply to it.
+
+If you are worried about your health, talk to a medical professional.
+
+## Status
+
+| Part | State |
+|---|---|
+| Analysis on training and validation data | Done, in [the notebook](heart_disease_data_exploration.ipynb) |
+| Final test-set evaluation | **Not done yet.** The test set has not been used to score any model |
+| Automated tests | Planned. Checks are manual for now ([TESTS.md](TESTS.md)) |
+| App and model card | Planned. **There is no app yet** |
+
+All results below are preliminary. None of them is a final test-set result.
+
+## The question
+
+- **Target:** `disease = num > 0`, meaning significant artery narrowing on angiography. It is not every heart problem.
+- **Intended use (hypothetical):** decision support for clinic triage, not self-diagnosis. Some inputs need clinical tests.
+- **Costs of errors:** a missed case is worse than a false alarm, so recall is the headline metric, always shown with specificity.
+
+## Data
+
+[UCI Heart Disease](https://archive.ics.uci.edu/dataset/45/heart+disease), Cleveland subset: 303 patients, 45.9% with disease. The patients were referred to cardiology clinics, so the results cannot be assumed to apply to the general population.
+
+The data is split into 183 training, 60 validation and 60 test patients (stratified, seed 42). Six patients have a missing `ca` or `thal` value. In the model pipeline, such gaps are filled with the most frequent value learned from the data used for fitting.
+
+Citation: Janosi, A., Steinbrunn, W., Pfisterer, M., & Detrano, R. (1989). *Heart Disease* [Dataset]. UCI Machine Learning Repository. [doi:10.24432/C52P4X](https://doi.org/10.24432/C52P4X). Licensed under CC BY 4.0.
+
+## How it works
+
+```
+UCI data (303 patients)
+      │
+      ▼
+stratified split ──► test set (60): kept for the final evaluation
+      │
+      ├──► validation set (60): baselines and robustness checks
+      ▼
+training set (183)
+      │   pipeline: impute ► scale ► logistic regression
+      ▼
+5-fold cross-validation ──► model comparison
+      ▼
+out-of-fold probabilities ──► threshold, risk tiers, error and subgroup analysis
+```
+
+## Main results
+
+### Model choice
+
+Five models had a cross-validated ROC-AUC between 0.858 and 0.886, with standard deviations of 0.026 to 0.036. The differences are small compared with the variation between folds, so the simplest and most explainable model, logistic regression, was kept.
+
+### Threshold: the original target was revised
+
+The initial goal was **95% recall**. On out-of-fold predictions, reaching it needs a threshold between 0.10 and 0.05, which flags 77% to 86% of all patients. The filter would then barely filter, so the target was revised. The project reports the trade-off and uses risk tiers.
+
+At threshold 0.30, recall is **84.5%** (71 of 84 sick patients) and specificity is **70.7%**.
+
+| Tier | Predicted probability | Patients | Share with disease |
+|---|---|---|---|
+| Low | up to 0.10 | 42 | 11.9% |
+| Medium | 0.10 to 0.30 | 41 | 19.5% |
+| High | above 0.30 | 100 | 71.0% |
+
+- **"Low risk" does not mean "healthy":** about 1 patient in 8 in the low tier had the disease.
+- The low and medium tiers are not statistically distinguishable at this sample size.
+- The model underestimated risk in the low tier: 4.3% predicted against 11.9% observed.
+
+### What the model relies on
+
+Mostly the number of coloured vessels (`ca`), sex, the ST slope during exercise, the stress-test result (`thal`) and chest pain type.
+
+- Patients without chest pain symptoms get the highest chest pain contribution. This probably reflects how patients were referred.
+- Small weights, including unexpected negative ones for age and fasting blood sugar, were too uncertain to interpret.
+- Category codes are treated as evenly spaced numbers, which does not match the observed disease shares. One-hot encoding improved AUC only slightly (about 0.01), so the simple encoding is kept for now.
+- These explanations describe the model, not the causes of disease.
+
+### Performance by sex and age
+
+Out-of-fold, threshold 0.30:
+
+| Group | Patients / sick | Recall | Specificity |
+|---|---|---|---|
+| Women | 63 / 16 | 68.8% | 80.9% |
+| Men | 120 / 68 | 88.2% | 61.5% |
+| Under 50 | 51 / 15 | 80.0% | 77.8% |
+| 50 to 59 | 75 / 36 | 83.3% | 69.2% |
+| 60 and over | 57 / 33 | 87.9% | 62.5% |
+
+- **Sex:** the recall gap is not statistically significant (Fisher p = 0.12), but with only 16 sick women this does not show equal performance. The specificity difference is borderline (p = 0.047). The model should not be assumed to work equally well for both sexes.
+- **Per-sex features:** no reliable difference in model weights was found, and one could not be ruled out.
+- **Age:** no difference between the three groups is established, which does not show that they perform equally.
+
+### Robustness: missing test results
+
+When `ca` and `thal` were removed for every patient and filled in automatically, recall at 0.30 fell from **84.5% to 58.3%**: 35 of 84 sick patients were missed instead of 13. The filled values (no coloured vessels, normal stress test) look reassuring, and the pipeline gives no warning.
+
+## 🛑 Design decision: no score without `ca` and `thal`
+
+**If `ca` or `thal` is missing, the planned app will show no risk score** and will say which result is missing. This is option A, chosen for now.
+
+| | Option A: show no score (**chosen**) | Option B: use a reduced model (not for now) |
+|---|---|---|
+| Behaviour | Names the missing result and gives no estimate | Switches to a model trained without `ca` and `thal` |
+| Benefit | One model to check and explain | Patients without these results still get a score |
+| Drawback | No help until both results are available | At 0.30: recall 79.8%, specificity 61.6% (full model with all inputs: 84.5% and 70.7%) |
+| Extra work | A missing-input check and a clear message | Its own threshold, risk tiers, calibration, error and subgroup analysis, and final test |
+
+**Why A:** the intended use already assumes that clinical test results are available, and a second model would have to be validated on the same small dataset.
+
+**When to revisit:** if the tool should help decide *who gets these tests*, it must work without them. That is a different use case, which would need a new problem definition, only inputs available at that stage, and its own validation. If the current test set has been used by then, an independent final test of a new model would need new data.
+
+This rule is a design decision. It is **not implemented in code yet**: the notebook pipeline still fills missing values automatically. It covers `ca` and `thal` only; handling of other missing inputs is not decided.
+
+## Limitations
+
+- **Small dataset:** 303 patients from the Cleveland subset, with few women. Many subgroup results have wide uncertainty.
+- **Referred patients:** disease rates and some patterns reflect who was sent for testing.
+- **Old data:** the dataset dates from 1989.
+- **No external validation** and no final test-set result yet.
+- **No clinical review** of the interpretations or decisions.
+- **Repeated exploration:** many comparisons were made, so isolated findings could be due to chance.
+
+## Run it locally
+
+Python 3.12. The data is downloaded when the notebook runs, so it needs network access.
+
+```powershell
+git clone https://github.com/ValerieVienne/heart-disease-prediction.git
+cd heart-disease-prediction
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+jupyter lab heart_disease_data_exploration.ipynb
+```
+
+Run the cells from top to bottom. Running from the project folder overwrites the three `shap_*.png` images. `requirements.txt` sets minimum versions, so newer libraries may give slightly different numbers.
+
+## Project files
+
+| File | Content |
+|---|---|
+| [heart_disease_data_exploration.ipynb](heart_disease_data_exploration.ipynb) | The analysis: code, results, graphs and interpretations |
+| [heart_disease_data_exploration.py](heart_disease_data_exploration.py) | The original script, kept for reference. It does not include the later checks |
+| [ML Project Checklist](ML%20Project%20Checklist%20learned%20on%20the%20heart%20disease%20project.md) | Reusable checklist with detailed findings |
+| [FEATURES.md](FEATURES.md) | Project steps and their state |
+| [DECISIONS.md](DECISIONS.md) | Why things are the way they are |
+| [TESTS.md](TESTS.md) | Values that must not change silently |
+
+## What real-world use would require
+
+1. Validation and refinement by medical professionals of the use case, inputs, thresholds, tiers and wording.
+2. Validation on new, larger and more recent patient data from the intended setting, with enough women and other relevant groups.
+3. A review of whether every input is available at the time of the decision.
+4. Implementation and testing of the missing-input rules, plus monitoring after deployment.
+5. Legal, privacy and medical-device regulatory review.
+
+## Tech stack
+
+| Tool | Role |
+|---|---|
+| Python, pandas, NumPy | Data handling |
+| scikit-learn | Pipelines, models, cross-validation, metrics |
+| XGBoost | Model comparison |
+| SHAP | Explainability |
+| SciPy | Confidence intervals and Fisher's exact test |
+| Matplotlib, Jupyter | Graphs and notebook |
+| ucimlrepo | Dataset download |
+
+## Credits
+
+This project was developed with the help of AI: [Claude](https://claude.ai) (Anthropic), through Claude Code. It helped convert the script into a notebook, add statistical and robustness checks, draft interpretations and write documentation. AI help is not medical or expert validation.

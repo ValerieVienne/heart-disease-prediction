@@ -545,6 +545,8 @@ A good score assumes that every input arrives as it did in training. Ask what ha
 - One-hot encoding gives a small gain compared with the variation between folds. The plain model is kept for now.
 - The test removes an input for every patient. It says little about occasional gaps like the 6 in the original data.
 
+**Decision (for now):** if `ca` or `thal` is missing, show no score and name the missing result. A reduced model is left for later, because it would need its own validation.
+
 README wording: the model depends strongly on `ca` and `thal`. When both were missing and filled automatically, cross-validated recall at 0.30 fell from 85% to 58%. The full model should not be used without these results. A model trained without them reached 80% recall at 62% specificity.
 
 ## 10. Still to write
